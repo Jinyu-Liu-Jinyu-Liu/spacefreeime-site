@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<!-- data-download: "soon" until the Mac download is live, then "open" (flip it here and in /signup/index.html together). -->
+<html lang="en" data-lang="en" data-download="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +12,10 @@
 <meta property="og:url" content="https://spacefreeime.com/">
 <link rel="canonical" href="https://spacefreeime.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230f1720'/%3E%3Crect x='14' y='40' width='36' height='6' rx='3' fill='%23e8b04b'/%3E%3Ctext x='32' y='34' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3f5f7'%3ES%3C/text%3E%3C/svg%3E">
+<script>
+  // ?download=soon|open previews the other state without changing the published attribute.
+  (function(){try{var d=new URLSearchParams(location.search).get("download");if(d==="soon"||d==="open")document.documentElement.setAttribute("data-download",d);}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -51,6 +56,8 @@ main,section,.hero .wrap>*{min-width:0}
 .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 html[data-lang="zh"] .eyebrow{letter-spacing:.2em}
 [lang="zh"]{display:none}
+/* The one switch: <html data-download="soon|open"> shows the matching [data-when] blocks. */
+html:not([data-download="open"]) [data-when="open"],html[data-download="open"] [data-when="soon"]{display:none !important}
 html[data-lang="zh"] [lang="zh"]{display:revert}
 html[data-lang="zh"] [lang="en"]{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:1rem;cursor:pointer;font-family:inherit;white-space:nowrap}
@@ -158,6 +165,13 @@ section .head p{margin-top:12px;color:var(--ink-2);font-size:1.08rem}
 .layer.local{border-left:3px solid var(--ok)}
 .layer.ai{border-left:3px solid var(--caret)}
 .beta-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:760px}
+/* Duke public-beta banner under the header: sign-up while the download is "soon", download once "open". */
+.beta-bar{display:block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:.97rem;line-height:1.4}
+.beta-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding-top:10px;padding-bottom:10px;text-align:center}
+.beta-bar b{font-weight:700}
+.beta-bar .go{white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.beta-bar:hover{filter:brightness(1.07)}
+.beta-bar:focus-visible{outline:3px solid var(--caret);outline-offset:-3px}
 .beta-card p{color:var(--ink-2);margin:12px 0 22px}
 @media (max-width:700px){.flow{grid-template-columns:1fr;gap:8px}.flow-arrow{justify-self:center;line-height:1;transform:rotate(90deg)}}
 
@@ -193,21 +207,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <nav class="nav" aria-label="Sections">
       <a href="#how"><span lang="en">How it works</span><span lang="zh">怎么工作</span></a>
       <a href="#numbers"><span lang="en">Numbers</span><span lang="zh">数据</span></a>
+      <a href="signup/" data-when="soon"><span lang="en">Sign up</span><span lang="zh">登记</span></a>
+      <a href="download/" data-when="open"><span lang="en">Download</span><span lang="zh">下载</span></a>
       <a href="#beta"><span lang="en">Beta</span><span lang="zh">内测</span></a>
       <a href="#faq"><span lang="en">FAQ</span><span lang="zh">常见问题</span></a>
     </nav>
     <div class="right">
       <button class="langbtn" id="langbtn" type="button" aria-label="Switch language"><span class="on" data-l="en">EN</span>·<span data-l="zh">中文</span></button>
-      <a class="btn primary" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
+      <a class="btn primary" href="signup/" data-when="soon"><span lang="en">Sign up</span><span lang="zh">马上开放，先登记</span></a>
+      <a class="btn primary" href="download/" data-when="open"><span lang="en">Download for Mac</span><span lang="zh">下载 Mac 版</span></a>
     </div>
   </div>
 </header>
+
+<a class="beta-bar" href="signup/" data-when="soon">
+  <span class="wrap">
+    <span lang="en"><b>Public beta for Duke students</b> · opening very soon · <span class="go">Sign up with your Duke email →</span></span>
+    <span lang="zh"><b>杜克大学学生公测</b> · 马上开放下载 · <span class="go">先登记杜克邮箱 →</span></span>
+  </span>
+</a>
+<a class="beta-bar" href="download/" data-when="open">
+  <span class="wrap">
+    <span lang="en"><b>The public beta for Duke students is open</b> · <span class="go">Download for Mac →</span></span>
+    <span lang="zh"><b>杜克大学学生公测已开放</b> · <span class="go">下载 Mac 版 →</span></span>
+  </span>
+</a>
 
 <main id="top">
 <section class="hero" style="border-top:0">
   <div class="wrap">
     <div>
-      <div class="eyebrow"><span lang="en">macOS · invite-only beta</span><span lang="zh">macOS · 邀请制内测</span></div>
+      <div class="eyebrow" data-when="soon"><span lang="en">macOS · invite-only beta</span><span lang="zh">macOS · 邀请制内测</span></div>
+      <div class="eyebrow" data-when="open"><span lang="en">macOS · public beta for Duke students</span><span lang="zh">macOS · 杜克大学学生公测</span></div>
       <h1 style="margin-top:14px">
         <span lang="en">One keyboard.<br>Every language.<br><span class="hl">No switching.</span></span>
         <span lang="zh">一个键盘，<br>所有语言，<br><span class="hl">不用切换。</span></span>
@@ -217,16 +248,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <span lang="zh">中文拼音、英文术语、西语短句，想到什么就接着打。SpaceFreeIME 给出一条混合语言的候选句：本地先响应，长句再由你自己的 ChatGPT 账号补正。</span>
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
+        <a class="btn primary" href="signup/" data-when="soon"><span lang="en">Opening soon: sign up first</span><span lang="zh">马上开放，先登记</span></a>
+        <a class="btn ghost" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener" data-when="soon"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
+        <a class="btn primary" href="download/" data-when="open"><span lang="en">Download for Mac</span><span lang="zh">下载 Mac 版</span></a>
+        <a class="btn ghost" href="signup/" data-when="open"><span lang="en">Get updates</span><span lang="zh">想收到更新</span></a>
         <a class="btn ghost" href="#how"><span lang="en">See how it works</span><span lang="zh">看看它怎么工作</span></a>
       </div>
-      <p class="fine">
+      <p class="fine" data-when="soon">
         <span lang="en">macOS 13 or later · Apple Silicon · The local engine works offline. AI mode needs a beta code from us plus your own ChatGPT sign-in.</span>
         <span lang="zh">macOS 13 及以上 · Apple Silicon · 本地引擎离线可用。AI 模式需要我们发的内测码，加上你自己的 ChatGPT 登录。</span>
       </p>
-      <p class="fine">
-        <span lang="en">The installer is not publicly available yet. Applications are reviewed before invitations are sent.</span>
-        <span lang="zh">安装包目前尚未公开。我们会先审核申请，再逐步发出邀请。</span>
+      <p class="fine" data-when="open">
+        <span lang="en">Requires a Mac with Apple silicon (M1 or later) and macOS 13 or later. Intel Macs are not supported yet. The local engine works offline. This release is for Duke students (Duke Google account or verified Duke email).</span>
+        <span lang="zh">需要 Apple 芯片（M1 及以后）的 Mac，macOS 13 及以上；暂不支持 Intel 芯片。本地引擎离线可用。这一版给杜克学生（杜克 Google 账号或验证过的杜克邮箱）。</span>
+      </p>
+      <p class="fine" data-when="soon">
+        <span lang="en">The Mac installer opens very soon for Duke students. <a href="signup/">Sign up</a> and we'll email you when it does.</span>
+        <span lang="zh">Mac 安装包马上向杜克学生开放。<a href="signup/">先登记</a>，开放时第一时间通知你。</span>
+      </p>
+      <p class="fine" data-when="open">
+        <span lang="en">The Mac installer is on the <a href="download/">download page</a>.</span>
+        <span lang="zh">Mac 安装包在<a href="download/">下载页</a>。</span>
       </p>
     </div>
 
@@ -355,7 +397,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="beta-card">
       <div class="eyebrow"><span lang="en">Invite beta</span><span lang="zh">邀请制内测</span></div>
       <h2 style="margin-top:10px"><span lang="en">Apply for the invite-only beta.</span><span lang="zh">申请邀请制内测资格。</span></h2>
-      <p><span lang="en">Leave your email in our Google Form for the founder to review. Your email is used only for beta access and product updates; questions can go to the Duke contact below. The public installer is not available yet.</span><span lang="zh">在 Google 表单中留下邮箱，由创始人审核。你的邮箱仅用于内测资格和产品进展；其他问题可发到下方杜克大学邮箱。公开安装包暂未开放。</span></p>
+      <p data-when="soon"><span lang="en">Leave your email in our Google Form for the founder to review. Your email is used only for beta access and product updates; questions can go to the Duke contact below. The public installer is not available yet.</span><span lang="zh">在 Google 表单中留下邮箱，由创始人审核。你的邮箱仅用于内测资格和产品进展；其他问题可发到下方杜克大学邮箱。公开安装包暂未开放。</span></p>
+      <p data-when="open"><span lang="en">Leave your email in our Google Form for the founder to review. Your email is used only for beta access and product updates; questions can go to the Duke contact below.</span><span lang="zh">在 Google 表单中留下邮箱，由创始人审核。你的邮箱仅用于内测资格和产品进展；其他问题可发到下方杜克大学邮箱。</span></p>
       <a class="btn primary" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
     </div>
   </div>
@@ -369,8 +412,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="faq">
       <details><summary><span lang="en">Which languages and platforms?</span><span lang="zh">支持哪些语言和平台？</span></summary><p><span lang="en">Today: macOS 13 or later on Apple Silicon. Chinese pinyin, English, Spanish, French, German and Japanese romaji can be mixed in one sentence. iOS, Android and Windows ports run the same engine and are in development; there is no date yet.</span><span lang="zh">目前：macOS 13 及以上，Apple Silicon。中文拼音、英语、西班牙语、法语、德语、日语罗马字可以混在一句里。iOS、Android 和 Windows 版跑同一套引擎，正在开发，还没有日期。</span></p></details>
-      <details><summary><span lang="en">Does it need the internet?</span><span lang="zh">必须联网吗？</span></summary><p><span lang="en">No. The local engine does everything offline. A beta activation code plus your ChatGPT sign-in adds the AI sentence mode for longer, mixed sentences.</span><span lang="zh">不用。本地引擎离线完成全部工作。有内测激活码并登录 ChatGPT 后，长句和混合句会多一个 AI 整句模式。</span></p></details>
-      <details><summary><span lang="en">Can you read what I type?</span><span lang="zh">你们能看到我打的内容吗？</span></summary><p><span lang="en">Ordinary local typing stays on your Mac. If you enable AI, the necessary input and context go directly to the AI provider you choose through your own account; SpaceFree does not proxy those model calls. Our invite service receives license requests, not typed text. This website uses Cloudflare Web Analytics to count page visits, country and page performance without analytics cookies; it does not receive what you type in the input method. Optional in-app analytics are separate and require your explicit consent.</span><span lang="zh">普通本地输入留在你的 Mac 上。若启用 AI，必要输入和上下文会通过你自己的账号直接发给所选 AI 服务商；SpaceFree 不转发模型请求。我们的邀请服务只接收资格请求，不接收输入正文。本站使用 Cloudflare Web Analytics 统计页面访问、国家和页面性能，不使用统计 Cookie，也不接收你在输入法中打的内容。应用内统计是另一项功能，需要你单独明确同意。</span></p></details>
+      <details data-when="soon"><summary><span lang="en">Does it need the internet?</span><span lang="zh">必须联网吗？</span></summary><p><span lang="en">No. The local engine does everything offline. A beta activation code plus your ChatGPT sign-in adds the AI sentence mode for longer, mixed sentences.</span><span lang="zh">不用。本地引擎离线完成全部工作。有内测激活码并登录 ChatGPT 后，长句和混合句会多一个 AI 整句模式。</span></p></details>
+      <details data-when="open"><summary><span lang="en">Does it need the internet?</span><span lang="zh">必须联网吗？</span></summary><p><span lang="en">Only once. Activation needs a sign-in with a Duke Google account or a verified Duke email; after that the local engine works offline for up to 30 days. Optional AI uses your own ChatGPT account and needs the internet.</span><span lang="zh">只要一次。激活要用杜克 Google 账号或验证过的杜克邮箱登录；之后本地引擎离线可用最多 30 天。可选的 AI 用你自己的 ChatGPT 账号，要联网。</span></p></details>
+      <details data-when="soon"><summary><span lang="en">Can you read what I type?</span><span lang="zh">你们能看到我打的内容吗？</span></summary><p><span lang="en">Ordinary local typing stays on your Mac. If you enable AI, the necessary input and context go directly to the AI provider you choose through your own account; SpaceFree does not proxy those model calls. Our invite service receives license requests, not typed text. This website uses Cloudflare Web Analytics to count page visits, country and page performance without analytics cookies; it does not receive what you type in the input method. Optional in-app analytics are separate and require your explicit consent.</span><span lang="zh">普通本地输入留在你的 Mac 上。若启用 AI，必要输入和上下文会通过你自己的账号直接发给所选 AI 服务商；SpaceFree 不转发模型请求。我们的邀请服务只接收资格请求，不接收输入正文。本站使用 Cloudflare Web Analytics 统计页面访问、国家和页面性能，不使用统计 Cookie，也不接收你在输入法中打的内容。应用内统计是另一项功能，需要你单独明确同意。</span></p></details>
+      <details data-when="open"><summary><span lang="en">Can you read what I type?</span><span lang="zh">你们能看到我打的内容吗？</span></summary><p><span lang="en">By default, SpaceFree collects typing data to improve accuracy. It is encrypted on your Mac before upload, nothing typed in password fields is collected, and you can turn collection off at any time in SpaceFree’s settings. If you enable AI, the necessary input and context go directly to the AI provider you choose through your own account; SpaceFree does not proxy those model calls. This website uses Cloudflare Web Analytics to count page visits, country and page performance without analytics cookies; it does not receive what you type in the input method.</span><span lang="zh">SpaceFree 默认收集打字数据，用来提高准确率。数据在你的 Mac 上加密后才上传，密码框里的内容不收集，你可以随时在 SpaceFree 设置里关掉收集。若启用 AI，必要输入和上下文会通过你自己的账号直接发给所选 AI 服务商；SpaceFree 不转发模型请求。本站使用 Cloudflare Web Analytics 统计页面访问、国家和页面性能，不使用统计 Cookie，也不接收你在输入法中打的内容。</span></p></details>
       <details><summary><span lang="en">Why sign in with my own AI account?</span><span lang="zh">为什么要用我自己的 AI 账号？</span></summary><p><span lang="en">You keep control of your provider account, model access and limits. AI requests go directly from your Mac to that provider instead of through a SpaceFree text server. The invite only controls eligibility for the AI feature.</span><span lang="zh">服务商账号、可用模型和额度仍由你自己掌控。AI 请求从你的 Mac 直达服务商，不经过 SpaceFree 的文字服务器；邀请码只用来核对 AI 功能的测试资格。</span></p></details>
       <details><summary><span lang="en">Intel Macs?</span><span lang="zh">Intel 的 Mac 能用吗？</span></summary><p><span lang="en">Not yet. The beta ships for Apple Silicon only.</span><span lang="zh">暂时不能。内测版只提供 Apple Silicon 版本。</span></p></details>
       <details><summary><span lang="en">Is it patented?</span><span lang="zh">有专利吗？</span></summary><p><span lang="en">Three U.S. provisional applications were filed pro se between September 2025 and May 2026, covering space-free whole-sentence decoding, provider-agnostic BYO-AI routing, and hardware-key-position layout decoding. The first has lapsed; two remain on file. Provisional applications are not granted patents and confer no enforceable rights.</span><span lang="zh">2025 年 9 月到 2026 年 5 月间自行递交了三项美国临时专利申请，涵盖无空格整句解码、不绑定服务商的 BYO-AI 路由、按键物理位置的键盘布局解码。第一项已失效，两项仍在案。临时申请不是授权专利，不产生可执行的权利。</span></p></details>
@@ -401,7 +446,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
   <div class="wrap">
     <span>© 2026 O+AI LLC</span>
-    <span><span lang="en">We run no text-processing server; what you type is not sent to us. No account is required for the local engine.</span><span lang="zh">我们没有处理文字的服务器，你打的内容不会发给我们。本地引擎不需要账号。</span></span>
+    <span data-when="soon"><span lang="en">We run no text-processing server; what you type is not sent to us. No account is required for the local engine.</span><span lang="zh">我们没有处理文字的服务器，你打的内容不会发给我们。本地引擎不需要账号。</span></span>
+    <span data-when="open"><span lang="en">Typing data is collected by default to improve SpaceFree; password fields are never collected, and you can turn it off at any time. Activation needs a Duke Google account or a verified Duke email.</span><span lang="zh">默认收集打字数据用于改进；密码框不收集，可以随时关闭。激活需要杜克 Google 账号或验证过的杜克邮箱。</span></span>
+    <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh">隐私政策</span></a>
   </div>
 </footer>
 
