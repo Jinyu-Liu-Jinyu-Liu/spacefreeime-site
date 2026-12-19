@@ -1,500 +1,414 @@
 <!doctype html>
-<!-- data-download: "soon" until the Mac download is live, then "open" (flip it here and in /signup/index.html together). -->
-<html lang="en" data-lang="en" data-download="soon">
+<html lang="en" data-download="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpaceFreeIME</title>
-<meta name="description" content="SpaceFreeIME is a macOS input method for people who type in more than one language. Chinese, English, Spanish and more in one sentence, with no keyboard switching. The local engine works offline; AI sentence mode runs on your own ChatGPT account.">
-<meta property="og:title" content="SpaceFreeIME — One keyboard. Every language. No switching.">
-<meta property="og:description" content="Type Chinese pinyin, English and Spanish in one stream. The engine resolves the language, spacing and spelling. macOS beta.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://spacefreeime.com/">
-<link rel="canonical" href="https://spacefreeime.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230f1720'/%3E%3Crect x='14' y='40' width='36' height='6' rx='3' fill='%23e8b04b'/%3E%3Ctext x='32' y='34' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3f5f7'%3ES%3C/text%3E%3C/svg%3E">
+<title>SpaceFree · Type every language. No switching keyboards.</title>
+<meta name="description" content="SpaceFree is a Mac keyboard for people who type in more than one language. Type or talk in one stream and get the sentence you meant, by keyboard or by voice.">
+<link rel="icon" href="assets/favicon-32.png">
+<meta property="og:title" content="SpaceFree · Type every language. No switching keyboards.">
+<meta property="og:description" content="A Mac keyboard for people who type in more than one language.">
+<meta property="og:image" content="assets/icon-128.png">
+<script src="config.js"></script>
 <script>
-  // ?download=soon|open previews the other state without changing the published attribute.
-  (function(){try{var d=new URLSearchParams(location.search).get("download");if(d==="soon"||d==="open")document.documentElement.setAttribute("data-download",d);}catch(e){}})();
+// 语言：?lang= > 上次选的（sf-lang，和报名页共用）> 英文。不按浏览器语言猜。
+// 下载状态：config.js 里填了安装包地址 = open，否则 soon；?download=open|soon 只用来预览，不改文件。
+(function () {
+  var L = ["en", "zh", "es", "fr", "de", "ja", "it", "hi"], l = "en", q = null, root = document.documentElement;
+  try { q = new URLSearchParams(location.search); } catch (e) {}
+  try { var s = localStorage.getItem("sf-lang"); if (L.indexOf(s) > -1) l = s; } catch (e) {}
+  if (q && L.indexOf(q.get("lang")) > -1) l = q.get("lang");
+  root.setAttribute("data-lang", l);
+  var c = window.SF_CONFIG || {}; root.setAttribute("data-download", c.installerUrl ? "open" : "soon");
+  if (q && (q.get("download") === "open" || q.get("download") === "soon")) root.setAttribute("data-download", q.get("download"));
+})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<style>
-:root{
-  --paper:#f3f5f7; --card:#ffffff; --ink:#0f1720; --ink-2:#3b4754; --ink-3:#6b7783; --line:#d6dde4; --line-2:#e6ebf0;
-  --accent:#1f5fbf; --accent-ink:#ffffff; --accent-soft:#e3ecfa; --caret:#e8b04b; --ok:#1c7c54;
-  --key:#eef1f4; --key-line:#c9d2db; --shadow:0 18px 50px rgba(15,23,32,.12);
-  --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0f1418; --card:#161c22; --ink:#e8ecf0; --ink-2:#b7c0c9; --ink-3:#8593a0; --line:#2a333c; --line-2:#222a32;
-    --accent:#5b93ea; --accent-ink:#0b1220; --accent-soft:#1a2740; --caret:#f0bc57; --ok:#4fbf8a;
-    --key:#1b232b; --key-line:#2f3a45; --shadow:0 18px 50px rgba(0,0,0,.45); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0f1418; --card:#161c22; --ink:#e8ecf0; --ink-2:#b7c0c9; --ink-3:#8593a0; --line:#2a333c; --line-2:#222a32;
-  --accent:#5b93ea; --accent-ink:#0b1220; --accent-soft:#1a2740; --caret:#f0bc57; --ok:#4fbf8a;
-  --key:#1b232b; --key-line:#2f3a45; --shadow:0 18px 50px rgba(0,0,0,.45); color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-html[data-lang="zh"] body{font-family:var(--zh),var(--sans)}
-a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(2.2rem,5.2vw,3.6rem);font-weight:700}
-h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
-h3{font-size:1.1rem;font-weight:600}
-p{margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px;min-width:0}
-main,section,.hero .wrap>*{min-width:0}
-.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-html[data-lang="zh"] .eyebrow{letter-spacing:.2em}
-[lang="zh"]{display:none}
-/* The one switch: <html data-download="soon|open"> shows the matching [data-when] blocks. */
-html:not([data-download="open"]) [data-when="open"],html[data-download="open"] [data-when="soon"]{display:none !important}
-html[data-lang="zh"] [lang="zh"]{display:revert}
-html[data-lang="zh"] [lang="en"]{display:none}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:1rem;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.primary:hover{filter:brightness(1.06)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink-3)}
-.btn:focus-visible,.langbtn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--caret);outline-offset:3px}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line-2)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:28px;height:28px}
-.nav{display:flex;gap:22px;font-size:.95rem;color:var(--ink-2)}
-.nav a{text-decoration:none}
-.nav a:hover{color:var(--ink)}
-.right{display:flex;align-items:center;gap:12px}
-.langbtn{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
-.langbtn span{padding:0 4px}
-.langbtn .on{color:var(--ink)}
-@media (max-width:820px){.nav{display:none}}
-@media (max-width:600px){.top .btn{display:none}}
-
-/* hero */
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero .lead{font-size:1.2rem;color:var(--ink-2);max-width:34rem;margin-top:18px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .fine{margin-top:16px;font-size:.9rem;color:var(--ink-3)}
-.hero h1 .hl{color:var(--accent)}
-@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding:44px 0 40px}}
-
-/* demo: a candidate window */
-.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.demo .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line-2);font-size:.8rem;color:var(--ink-3)}
-.demo .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.demo .dot:first-child{background:#e0655a}.demo .dot:nth-child(2){background:#e5b33e}.demo .dot:nth-child(3){background:#5fc26d}
-.demo .bar .title{margin-left:auto;font-family:var(--mono)}
-.demo .field{padding:22px 20px 10px;min-height:96px}
-.demo .stream{font-family:var(--mono);font-size:1.15rem;color:var(--ink);overflow-wrap:anywhere;min-height:1.6em}
-.demo .stream .caret{display:inline-block;width:2px;height:1.2em;background:var(--caret);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.demo .hint{font-size:.78rem;color:var(--ink-3);margin-top:6px;font-family:var(--mono)}
-.cands{margin:8px 12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:8px}
-.cand{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:8px;font-size:1.05rem;min-width:0}
-.cand>span:nth-child(2){overflow-wrap:anywhere;min-width:0}
-.cand .n{font-family:var(--mono);font-size:.8rem;color:var(--ink-3);min-width:1.2em}
-.cand.pick{background:var(--accent-soft);color:var(--ink);font-weight:600}
-.cand.pick .n{color:var(--accent)}
-.cand .tag{margin-left:auto;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);font-weight:600}
-.demo .foot{display:flex;justify-content:space-between;gap:12px;padding:8px 16px 14px;font-size:.78rem;color:var(--ink-3)}
-.demo .foot b{color:var(--ink-2);font-weight:600}
-.demo .foot button{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:3px 10px;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;align-self:center}
-@media (prefers-reduced-motion:reduce){.demo .stream .caret{animation:none}}
-
-/* sections */
-section{padding:64px 0;border-top:1px solid var(--line-2);scroll-margin-top:76px}
-section .head{max-width:40rem;margin-bottom:34px}
-section .head p{margin-top:12px;color:var(--ink-2);font-size:1.08rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin-bottom:8px}
-.card p{color:var(--ink-2);font-size:.98rem}
-.card .k{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:12px;background:var(--key)}
-
-/* why: scenes */
-.scene{display:grid;grid-template-columns:1fr;gap:10px}
-.scene .line{font-size:1rem;color:var(--ink-2)}
-.scene .switches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.key{font-family:var(--mono);font-size:.78rem;background:var(--key);border:1px solid var(--key-line);border-bottom-width:3px;border-radius:6px;padding:2px 8px;color:var(--ink-2);overflow-wrap:anywhere;max-width:100%}
-.key.x{text-decoration:line-through;opacity:.55}
-
-/* numbers */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
-.tile .big{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.tile .big small{font-size:1rem;font-weight:600;color:var(--ink-3);margin-left:4px}
-.tile .lab{margin-top:8px;color:var(--ink-2);font-size:.92rem}
-.tile .src{margin-top:6px;color:var(--ink-3);font-size:.78rem}
-
-/* field notes */
-.quote{border-left:3px solid var(--caret);padding:6px 0 6px 18px;font-size:1.15rem;line-height:1.45}
-.quote .who{display:block;margin-top:10px;font-size:.85rem;color:var(--ink-3)}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-@media (max-width:820px){.rules{grid-template-columns:1fr}}
-.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.rule b{display:block;margin-bottom:4px}
-.rule p{color:var(--ink-2);font-size:.92rem}
-
-/* one-stream product explanation */
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
-.flow-step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
-.flow-step.result{border-color:var(--ok)}
-.flow-step .label{display:block;color:var(--ink-3);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
-.flow-step code,.flow-step strong{display:block;font-size:1.13rem;line-height:1.5;overflow-wrap:anywhere}
-.flow-step code{font-family:var(--mono);font-weight:500;color:var(--ink)}
-.flow-step strong{font-weight:600;color:var(--ink)}
-.flow-arrow{align-self:center;color:var(--accent);font-size:2rem;font-weight:700}
-.flow-benefits{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
-.flow-benefits>span{display:inline-block;background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.87rem;font-weight:600}
-.layer.local{border-left:3px solid var(--ok)}
-.layer.ai{border-left:3px solid var(--caret)}
-.beta-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:760px}
-/* Duke public-beta banner under the header: sign-up while the download is "soon", download once "open". */
-.beta-bar{display:block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:.97rem;line-height:1.4}
-.beta-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding-top:10px;padding-bottom:10px;text-align:center}
-.beta-bar b{font-weight:700}
-.beta-bar .go{white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.beta-bar:hover{filter:brightness(1.07)}
-.beta-bar:focus-visible{outline:3px solid var(--caret);outline-offset:-3px}
-.beta-card p{color:var(--ink-2);margin:12px 0 22px}
-@media (max-width:700px){.flow{grid-template-columns:1fr;gap:8px}.flow-arrow{justify-self:center;line-height:1;transform:rotate(90deg)}}
-
-/* faq */
-.faq{max-width:760px}
-details{border-top:1px solid var(--line-2);padding:14px 0}
-details:last-child{border-bottom:1px solid var(--line-2)}
-summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--ink-3);font-weight:400}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:var(--ink-2)}
-
-/* founder */
-.founder{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start}
-@media (max-width:820px){.founder{grid-template-columns:1fr}}
-.founder p{color:var(--ink-2)}
-.founder .contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.founder .contact a{word-break:break-all}
-
-footer{padding:32px 0 48px;color:var(--ink-3);font-size:.85rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="top">
+<a class="bar" href="signup/" data-when="soon"><span data-i="barSoon"></span> <b>→</b></a>
+<a class="bar" href="download/?go=1" data-when="open"><span data-i="barOpen"></span> <b>→</b></a>
+
+<header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="SpaceFreeIME home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#0f1720"/><rect x="14" y="40" width="36" height="6" rx="3" fill="#e8b04b"/><text x="32" y="34" font-family="IBM Plex Sans,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#f3f5f7">S</text></svg>
-      SpaceFreeIME
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#how"><span lang="en">How it works</span><span lang="zh">怎么工作</span></a>
-      <a href="#numbers"><span lang="en">Numbers</span><span lang="zh">数据</span></a>
-      <a href="signup/" data-when="soon"><span lang="en">Sign up</span><span lang="zh">登记</span></a>
-      <a href="download/" data-when="open"><span lang="en">Download</span><span lang="zh">下载</span></a>
-      <a href="#beta"><span lang="en">Beta</span><span lang="zh">内测</span></a>
-      <a href="#faq"><span lang="en">FAQ</span><span lang="zh">常见问题</span></a>
-    </nav>
-    <div class="right">
-      <button class="langbtn" id="langbtn" type="button" aria-label="Switch language"><span class="on" data-l="en">EN</span>·<span data-l="zh">中文</span></button>
-      <a class="btn primary" href="signup/" data-when="soon"><span lang="en">Sign up</span><span lang="zh">马上开放，先登记</span></a>
-      <a class="btn primary" href="download/" data-when="open"><span lang="en">Download for Mac</span><span lang="zh">下载 Mac 版</span></a>
-    </div>
+    <a class="logo" href="#top"><img src="assets/icon-128.png" alt=""><span class="wm">SpaceFree</span></a>
+    <a class="nav" href="#privacy" data-i="privacy"></a>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option>
+      <option value="de">Deutsch</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="hi">हिन्दी</option>
+    </select>
+    <a class="btn primary" href="signup/" data-when="soon"><span class="lbl" data-i="ctaSoonS"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
+    <a class="btn primary" href="download/?go=1" data-when="open"><span class="lbl" data-i="ctaOpenS"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
   </div>
 </header>
 
-<a class="beta-bar" href="signup/" data-when="soon">
-  <span class="wrap">
-    <span lang="en"><b>Public beta for Duke students</b> · opening very soon · <span class="go">Sign up with your Duke email →</span></span>
-    <span lang="zh"><b>杜克大学学生公测</b> · 马上开放下载 · <span class="go">先登记杜克邮箱 →</span></span>
-  </span>
-</a>
-<a class="beta-bar" href="download/" data-when="open">
-  <span class="wrap">
-    <span lang="en"><b>The public beta for Duke students is open</b> · <span class="go">Download for Mac →</span></span>
-    <span lang="zh"><b>杜克大学学生公测已开放</b> · <span class="go">下载 Mac 版 →</span></span>
-  </span>
-</a>
-
 <main id="top">
-<section class="hero" style="border-top:0">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow" data-when="soon"><span lang="en">macOS · invite-only beta</span><span lang="zh">macOS · 邀请制内测</span></div>
-      <div class="eyebrow" data-when="open"><span lang="en">macOS · public beta for Duke students</span><span lang="zh">macOS · 杜克大学学生公测</span></div>
-      <h1 style="margin-top:14px">
-        <span lang="en">One keyboard.<br>Every language.<br><span class="hl">No switching.</span></span>
-        <span lang="zh">一个键盘，<br>所有语言，<br><span class="hl">不用切换。</span></span>
-      </h1>
-      <p class="lead">
-        <span lang="en">Chinese pinyin, an English term, a Spanish phrase: type them as one stream. SpaceFreeIME offers one mixed-language sentence. The local engine responds first; your own ChatGPT account can refine longer sentences.</span>
-        <span lang="zh">中文拼音、英文术语、西语短句，想到什么就接着打。SpaceFreeIME 给出一条混合语言的候选句：本地先响应，长句再由你自己的 ChatGPT 账号补正。</span>
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="signup/" data-when="soon"><span lang="en">Opening soon: sign up first</span><span lang="zh">马上开放，先登记</span></a>
-        <a class="btn ghost" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener" data-when="soon"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
-        <a class="btn primary" href="download/" data-when="open"><span lang="en">Download for Mac</span><span lang="zh">下载 Mac 版</span></a>
-        <a class="btn ghost" href="signup/" data-when="open"><span lang="en">Get updates</span><span lang="zh">想收到更新</span></a>
-        <a class="btn ghost" href="#how"><span lang="en">See how it works</span><span lang="zh">看看它怎么工作</span></a>
+  <section class="hero">
+    <div class="wrap">
+      <h1><span data-i="h1a"></span> <span class="g" data-i="h1b"></span></h1>
+      <p class="sub" data-i="sub"></p>
+      <div class="ctas">
+        <a class="btn primary" href="signup/" data-when="soon"><span data-i="ctaSoon"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
+        <a class="btn primary" href="download/?go=1" data-when="open"><span data-i="ctaOpen"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
       </div>
-      <p class="fine" data-when="soon">
-        <span lang="en">macOS 13 or later · Apple Silicon · The local engine works offline. AI mode needs a beta code from us plus your own ChatGPT sign-in.</span>
-        <span lang="zh">macOS 13 及以上 · Apple Silicon · 本地引擎离线可用。AI 模式需要我们发的内测码，加上你自己的 ChatGPT 登录。</span>
-      </p>
-      <p class="fine" data-when="open">
-        <span lang="en">Requires a Mac with Apple silicon (M1 or later) and macOS 13 or later. Intel Macs are not supported yet. The local engine works offline. This release is for Duke students (Duke Google account or verified Duke email).</span>
-        <span lang="zh">需要 Apple 芯片（M1 及以后）的 Mac，macOS 13 及以上；暂不支持 Intel 芯片。本地引擎离线可用。这一版给杜克学生（杜克 Google 账号或验证过的杜克邮箱）。</span>
-      </p>
-      <p class="fine" data-when="soon">
-        <span lang="en">The Mac installer opens very soon for Duke students. <a href="signup/">Sign up</a> and we'll email you when it does.</span>
-        <span lang="zh">Mac 安装包马上向杜克学生开放。<a href="signup/">先登记</a>，开放时第一时间通知你。</span>
-      </p>
-      <p class="fine" data-when="open">
-        <span lang="en">The Mac installer is on the <a href="download/">download page</a>.</span>
-        <span lang="zh">Mac 安装包在<a href="download/">下载页</a>。</span>
-      </p>
-    </div>
+      <div class="req" data-i="req"></div>
+      <div class="who" data-i="who"></div>
 
-    <div class="demo" aria-label="Mock-up of the candidate window">
-      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">SpaceFreeIME · Notes</span></div>
-      <div class="field">
-        <div class="stream"><span id="stream"></span><span class="caret" aria-hidden="true"></span></div>
-        <div class="hint"><span lang="en">what you type, one stream, no mode key</span><span lang="zh">你敲的内容：一条流，不按切换键</span></div>
-      </div>
-      <div class="cands" aria-live="polite">
-        <div class="cand pick"><span class="n">1</span><span id="cand1">今天的 meeting 改到明天了。</span><span class="tag"><span lang="en">sentence</span><span lang="zh">整句</span></span></div>
-        <div class="cand"><span class="n">2</span><span id="cand2">今天的</span></div>
-        <div class="cand"><span class="n">3</span><span id="cand3">今天</span></div>
-      </div>
-      <div class="foot">
-        <span><span lang="en"><b>Mock-up.</b> Inputs and outputs are demonstration examples, not a recording of the shipping engine.</span><span lang="zh"><b>示意图。</b>输入与输出均为演示用例，不是实际引擎的录制。</span></span>
-        <button type="button" id="next"><span lang="en">Next example</span><span lang="zh">下一个例子</span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span lang="en">The problem</span><span lang="zh">问题</span></div>
-      <h2 style="margin-top:10px"><span lang="en">Every keyboard switch breaks a thought.</span><span lang="zh">每切一次输入法，思路就断一次。</span></h2>
-      <p><span lang="en">People who type in one Western language just type. Everyone else switches modes, converts, picks words one by one, then switches back. The switching is the tax.</span><span lang="zh">只打一种西文的人，打完就完了。其他人要切模式、转换、逐字选词、再切回来。切换本身就是那笔税。</span></p>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <span class="k"><span lang="en">Classroom</span><span lang="zh">课堂</span></span>
-        <h3><span lang="en">Lecture in English, notes in Chinese, terms kept in English.</span><span lang="zh">英文授课，中文记笔记，术语还得保留英文。</span></h3>
-        <div class="scene">
-          <p class="line"><span lang="en">By the time the keyboard is in the right mode, the lecturer is two points ahead.</span><span lang="zh">等键盘切到对的模式，老师已经讲到下两个知识点了。</span></p>
-          <div class="switches"><span class="key x">⌃ Space</span><span class="key x">⌃ Space</span><span class="key x">⌃ Space</span><span class="key x">⌃ Space</span><span class="key">jintian de meeting gaidao mingtian le</span></div>
+      <div class="demo" aria-label="Animated example">
+        <div class="kick" data-i="tK"></div>
+        <div class="stage">
+          <div class="win">
+            <div class="tb"><i></i><i></i><i></i><span data-i="app"></span></div>
+            <div class="field">
+              <div class="sent"><span class="done" id="doneTxt"></span><span class="typing" id="typing"></span><span class="caret"></span></div>
+              <div class="cand" id="cand"><div class="row" id="row"></div></div>
+              <span class="trk" id="trKeyD">⇄ Translate</span>
+            </div>
+          </div>
+          <div class="side">
+            <div class="bubble" id="bubble"></div>
+            <img class="px bob" id="kb" data-kb="idle" alt="SpaceFree keyboard mascot">
+          </div>
         </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Examples"></div>
       </div>
-      <div class="card">
-        <span class="k"><span lang="en">Factory floor</span><span lang="zh">车间</span></span>
-        <h3><span lang="en">Chinese-speaking supervisor. English- and Spanish-speaking crew. Coordination by text.</span><span lang="zh">中文主管，英语和西语的班组，靠文字协调。</span></h3>
-        <div class="scene">
-          <p class="line"><span lang="en">Wrong mode means retyping the whole message. This is the plant where the product was first felt as a need, not an idea.</span><span lang="zh">模式一错，整条消息重打。这个产品最先是在那个车间里被“需要”出来的，不是想出来的。</span></p>
-          <div class="switches"><span class="key">zhege proposal wo juede feichang bucuo, ship it tomorrow</span></div>
+      <div class="note" data-i="note"></div>
+    </div>
+  </section>
+
+  <section class="voice" id="voice">
+    <div class="wrap">
+      <div class="vhead"><h2 data-i="vH"></h2><p class="sub" data-i="vSub"></p></div>
+      <div class="demo" aria-label="Animated voice example">
+        <div class="kick" data-i="vK"></div>
+        <div class="stage">
+          <div class="win">
+            <div class="tb"><i></i><i></i><i></i><span data-i="vApp"></span></div>
+            <div class="field vfield">
+              <div class="sent vout"><span id="vOut"></span><span class="caret"></span></div>
+              <div class="hud" id="hud"><div class="htext" id="htext"></div><div class="hbar"><i class="rec"></i><span class="wave" id="vwave"></span><span class="hlab" id="hlab"></span></div></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="bubble" id="vbubble"></div>
+            <img class="px bob" id="vkb" data-kb="idle" alt="">
+            <span class="optkey" id="optkey">hold ⌥</span>
+          </div>
+        </div>
+        <div class="tabs" id="vtabs" role="group" aria-label="Voice examples"></div>
+      </div>
+      <div class="note" data-i="note"></div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="wrap">
+      <div class="kick plain" data-i="also"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="viz"><div class="typo">wozai<span id="ty">jioa</span>shi</div><div class="big g" id="tyOut" style="visibility:hidden">我在教室</div></div>
+          <h3 data-i="f1"></h3><p data-i="f1d"></p>
+        </div>
+        <div class="card">
+          <div class="viz"><div class="big" id="trTxt">明天见，see you!</div><span class="tk" id="trKey">TRANSLATE ⇄</span></div>
+          <h3 data-i="f2"></h3><p data-i="f2d"></p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="how">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span lang="en">How it works</span><span lang="zh">怎么工作</span></div>
-      <h2 style="margin-top:10px"><span lang="en">You type naturally. SpaceFreeIME resolves the language.</span><span lang="zh">你照常输入，语言交给 SpaceFreeIME 处理。</span></h2>
-      <p><span lang="en">One input stream becomes one mixed-language sentence. The example below illustrates the experience, not a recorded engine result.</span><span lang="zh">一条输入流，得到一条混合语言的候选句。下面是体验示意，并非实际引擎录屏。</span></p>
-    </div>
-    <div class="flow" aria-label="One mixed-language input becomes one sentence">
-      <div class="flow-step">
-        <span class="label"><span lang="en">One input stream</span><span lang="zh">你只输入一条流</span></span>
-        <code>jintian de meeting gaidao mingtian, porfavor</code>
-      </div>
-      <span class="flow-arrow" aria-hidden="true">→</span>
-      <div class="flow-step result">
-        <span class="label"><span lang="en">One candidate sentence</span><span lang="zh">一条候选句</span></span>
-        <strong>今天的 meeting 改到明天，por favor。</strong>
+  <section class="priv" id="privacy">
+    <div class="wrap">
+      <div class="box">
+        <div class="ph"><h2 data-i="pH"></h2><p data-i="pSub"></p><p class="never" data-i="r6"></p><a href="privacy.html" data-i="pLink"></a></div>
+        <div class="rows">
+          <div><i></i><b data-i="r1t"></b><span data-i="r1"></span></div>
+          <div><i></i><b data-i="r2t"></b><span data-i="r2"></span></div>
+          <div><i></i><b data-i="r7t"></b><span data-i="r7"></span></div>
+          <div><i></i><b data-i="r3t"></b><span data-i="r3"></span></div>
+          <div><i></i><b data-i="r4t"></b><span data-i="r4"></span></div>
+          <div><i></i><b data-i="r5t"></b><span data-i="r5"></span></div>
+          
+        </div>
       </div>
     </div>
-    <div class="flow-benefits">
-      <span><span lang="en">No mode switching</span><span lang="zh">不切输入法</span></span>
-      <span><span lang="en">No word-by-word selection</span><span lang="zh">不逐词选字</span></span>
-      <span><span lang="en">No mandatory spaces</span><span lang="zh">不强制空格</span></span>
-    </div>
-    <div class="grid2">
-      <div class="card layer local">
-        <span class="k"><span lang="en">Local engine</span><span lang="zh">本地引擎</span></span>
-        <h3><span lang="en">A candidate appears first, even offline.</span><span lang="zh">先给候选，断网也能输入。</span></h3>
-        <p><span lang="en">On-device dictionaries segment and rank the stream without sending ordinary typing to SpaceFree. The exact release data and long-run speed are still being checked.</span><span lang="zh">设备上的词典负责分段与排序，普通输入不发送给 SpaceFree。最终词库和长时间速度仍在验收中。</span></p>
+  </section>
+
+  <section class="end" id="get">
+    <div class="wrap">
+      <img class="px bob" data-kb="jump" alt="">
+      <h2 data-i="eH"></h2>
+      <div class="ctas">
+        <a class="btn primary" href="signup/" data-when="soon"><span data-i="ctaSoon"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
+        <a class="btn primary" href="download/?go=1" data-when="open"><span data-i="ctaOpen"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
       </div>
-      <div class="card layer ai">
-        <span class="k"><span lang="en">AI layer · your account</span><span lang="zh">AI 层 · 你的账号</span></span>
-        <h3><span lang="en">Longer sentences can be refined later.</span><span lang="zh">长句随后补正，不挡住继续打字。</span></h3>
-        <p><span lang="en">If you enable AI, the necessary text goes directly to the provider you connect with your own account. SpaceFree's invite service does not process that text.</span><span lang="zh">启用 AI 后，必要文字直达你用自己账号连接的服务商；SpaceFree 的邀请服务不处理这些正文。</span></p>
-      </div>
+      <div class="req" data-i="req"></div>
     </div>
-    <div class="rules">
-      <div class="rule"><b><span lang="en">Leave the text alone when unsure.</span><span lang="zh">拿不准就不动。</span></b><p><span lang="en">Plain ASCII passes through untouched, and when the engine cannot decide it prefers your text as typed over its own guess.</span><span lang="zh">纯 ASCII 原样通过；引擎判断不了时，宁可保留你敲的原文，也不硬猜。</span></p></div>
-      <div class="rule"><b><span lang="en">Password fields are off-limits.</span><span lang="zh">密码框不碰。</span></b><p><span lang="en">Secure text fields get the plain system keyboard. Nothing is composed, nothing is sent.</span><span lang="zh">安全输入框只用系统原生键盘。不组词，不发送。</span></p></div>
-      <div class="rule"><b><span lang="en">Measure before release.</span><span lang="zh">先验证，再发布。</span></b><p><span lang="en">Candidate changes are compared on pinned accuracy and runtime checks. The public installer opens only after its release gates and Mac installation checks pass.</span><span lang="zh">候选改动会经过固定的准确率与运行检查。正式安装包要等发布门槛和 Mac 装机检查通过后才开放。</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section id="numbers">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span lang="en">By the numbers</span><span lang="zh">数据</span></div>
-      <h2 style="margin-top:10px"><span lang="en">Measured, not promised.</span><span lang="zh">量出来的，不是许诺的。</span></h2>
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="big">6</div><div class="lab"><span lang="en">language lanes in the internal build</span><span lang="zh">条语言车道参与内部测试</span></div><div class="src"><span lang="en">Chinese pinyin, English, Spanish, French, German and Japanese romaji. Mixed-sentence behavior remains part of release validation.</span><span lang="zh">中文拼音、英语、西班牙语、法语、德语和日语罗马字。混合句仍在发布验收范围内。</span></div></div>
-      <div class="tile"><div class="big">~10<small>ms</small></div><div class="lab"><span lang="en">local keystroke target</span><span lang="zh">本地按键响应目标</span></div><div class="src"><span lang="en">Internal synthetic probes on Apple Silicon; real-app long-run acceptance is still in progress.</span><span lang="zh">Apple Silicon 合成探针；真实应用中的长时间验收仍在进行。</span></div></div>
-      <div class="tile"><div class="big">100</div><div class="lab"><span lang="en">real sentences in our internal AI comparison</span><span lang="zh">句真实句子参与内部 AI 对照</span></div><div class="src"><span lang="en">The same de-identified set was used across six models; this is a reference comparison, not a claim of live typing accuracy.</span><span lang="zh">同一批去隐私样本比较了六个模型；它是参考对照，不代表真实输入的最终准确率。</span></div></div>
-      <div class="tile"><div class="big">83.2<small>%</small></div><div class="lab"><span lang="en">historical exact-string match, local engine</span><span lang="zh">历史内部基准整句逐字一致率</span></div><div class="src"><span lang="en">2,505 Chinese sentences, build 6.6.240. Not a human-rated intent score or a live-host result.</span><span lang="zh">6.6.240 版、2,505 句中文样本；不是人工语义评分，也不是装机宿主实测。</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="field">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span lang="en">Field notes</span><span lang="zh">现场记录</span></div>
-      <h2 style="margin-top:10px"><span lang="en">Tested where the switching hurts most.</span><span lang="zh">在最需要切换的地方试过。</span></h2>
-      <p><span lang="en">May 27, 2026, an auto-glass plant in Ohio: an informal on-site session with six people, Spanish-, English- and Chinese-speaking, typing on a laptop prototype. Bilingual users typed mixed sentences without touching a mode key and kept suggesting features. English-only users felt much less difference, which is exactly what we expected.</span><span lang="zh">2026 年 5 月 27 日，俄亥俄一家汽车玻璃厂：六个人的非正式现场试用，说西语、英语和中文，在笔记本原型上打字。会两种语言的人不碰切换键就打出了混合句子，还不停提建议。只说英语的人感觉差别小得多，这正是我们预期的。</span></p>
-    </div>
-    <blockquote class="quote" style="margin:0;max-width:40rem">
-      <span lang="en">“This system is excellent. It separates words, corrects spelling, and inserts punctuation.”</span>
-      <span lang="zh">“这个系统很出色。它会分词、纠正拼写、插入标点。”</span>
-      <span class="who"><span lang="en">Spanish-speaking user, translated. On-site session, Ohio, May 27, 2026.</span><span lang="zh">西语用户，译文。俄亥俄现场试用，2026 年 5 月 27 日。</span></span>
-    </blockquote>
-  </div>
-</section>
-
-<section id="beta">
-  <div class="wrap">
-    <div class="beta-card">
-      <div class="eyebrow"><span lang="en">Invite beta</span><span lang="zh">邀请制内测</span></div>
-      <h2 style="margin-top:10px"><span lang="en">Apply for the invite-only beta.</span><span lang="zh">申请邀请制内测资格。</span></h2>
-      <p data-when="soon"><span lang="en">Leave your email in our Google Form for the founder to review. Your email is used only for beta access and product updates; questions can go to the Duke contact below. The public installer is not available yet.</span><span lang="zh">在 Google 表单中留下邮箱，由创始人审核。你的邮箱仅用于内测资格和产品进展；其他问题可发到下方杜克大学邮箱。公开安装包暂未开放。</span></p>
-      <p data-when="open"><span lang="en">Leave your email in our Google Form for the founder to review. Your email is used only for beta access and product updates; questions can go to the Duke contact below.</span><span lang="zh">在 Google 表单中留下邮箱，由创始人审核。你的邮箱仅用于内测资格和产品进展；其他问题可发到下方杜克大学邮箱。</span></p>
-      <a class="btn primary" href="https://forms.gle/rMJLESsgVijqDERD9" target="_blank" rel="noopener"><span lang="en">Apply for beta access</span><span lang="zh">申请内测资格</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span lang="en">FAQ</span><span lang="zh">常见问题</span></div>
-      <h2 style="margin-top:10px"><span lang="en">Straight answers.</span><span lang="zh">直接回答。</span></h2>
-    </div>
-    <div class="faq">
-      <details><summary><span lang="en">Which languages and platforms?</span><span lang="zh">支持哪些语言和平台？</span></summary><p><span lang="en">Today: macOS 13 or later on Apple Silicon. Chinese pinyin, English, Spanish, French, German and Japanese romaji can be mixed in one sentence. iOS, Android and Windows ports run the same engine and are in development; there is no date yet.</span><span lang="zh">目前：macOS 13 及以上，Apple Silicon。中文拼音、英语、西班牙语、法语、德语、日语罗马字可以混在一句里。iOS、Android 和 Windows 版跑同一套引擎，正在开发，还没有日期。</span></p></details>
-      <details data-when="soon"><summary><span lang="en">Does it need the internet?</span><span lang="zh">必须联网吗？</span></summary><p><span lang="en">No. The local engine does everything offline. A beta activation code plus your ChatGPT sign-in adds the AI sentence mode for longer, mixed sentences.</span><span lang="zh">不用。本地引擎离线完成全部工作。有内测激活码并登录 ChatGPT 后，长句和混合句会多一个 AI 整句模式。</span></p></details>
-      <details data-when="open"><summary><span lang="en">Does it need the internet?</span><span lang="zh">必须联网吗？</span></summary><p><span lang="en">Only once. Activation needs a sign-in with a Duke Google account or a verified Duke email; after that the local engine works offline for up to 30 days. Optional AI uses your own ChatGPT account and needs the internet.</span><span lang="zh">只要一次。激活要用杜克 Google 账号或验证过的杜克邮箱登录；之后本地引擎离线可用最多 30 天。可选的 AI 用你自己的 ChatGPT 账号，要联网。</span></p></details>
-      <details data-when="soon"><summary><span lang="en">Can you read what I type?</span><span lang="zh">你们能看到我打的内容吗？</span></summary><p><span lang="en">Ordinary local typing stays on your Mac. If you enable AI, the necessary input and context go directly to the AI provider you choose through your own account; SpaceFree does not proxy those model calls. Our invite service receives license requests, not typed text. This website uses Cloudflare Web Analytics to count page visits, country and page performance without analytics cookies; it does not receive what you type in the input method. Optional in-app analytics are separate and require your explicit consent.</span><span lang="zh">普通本地输入留在你的 Mac 上。若启用 AI，必要输入和上下文会通过你自己的账号直接发给所选 AI 服务商；SpaceFree 不转发模型请求。我们的邀请服务只接收资格请求，不接收输入正文。本站使用 Cloudflare Web Analytics 统计页面访问、国家和页面性能，不使用统计 Cookie，也不接收你在输入法中打的内容。应用内统计是另一项功能，需要你单独明确同意。</span></p></details>
-      <details data-when="open"><summary><span lang="en">Can you read what I type?</span><span lang="zh">你们能看到我打的内容吗？</span></summary><p><span lang="en">By default, SpaceFree collects typing data to improve accuracy. It is encrypted on your Mac before upload, nothing typed in password fields is collected, and you can turn collection off at any time in SpaceFree’s settings. If you enable AI, the necessary input and context go directly to the AI provider you choose through your own account; SpaceFree does not proxy those model calls. This website uses Cloudflare Web Analytics to count page visits, country and page performance without analytics cookies; it does not receive what you type in the input method.</span><span lang="zh">SpaceFree 默认收集打字数据，用来提高准确率。数据在你的 Mac 上加密后才上传，密码框里的内容不收集，你可以随时在 SpaceFree 设置里关掉收集。若启用 AI，必要输入和上下文会通过你自己的账号直接发给所选 AI 服务商；SpaceFree 不转发模型请求。本站使用 Cloudflare Web Analytics 统计页面访问、国家和页面性能，不使用统计 Cookie，也不接收你在输入法中打的内容。</span></p></details>
-      <details><summary><span lang="en">Why sign in with my own AI account?</span><span lang="zh">为什么要用我自己的 AI 账号？</span></summary><p><span lang="en">You keep control of your provider account, model access and limits. AI requests go directly from your Mac to that provider instead of through a SpaceFree text server. The invite only controls eligibility for the AI feature.</span><span lang="zh">服务商账号、可用模型和额度仍由你自己掌控。AI 请求从你的 Mac 直达服务商，不经过 SpaceFree 的文字服务器；邀请码只用来核对 AI 功能的测试资格。</span></p></details>
-      <details><summary><span lang="en">Intel Macs?</span><span lang="zh">Intel 的 Mac 能用吗？</span></summary><p><span lang="en">Not yet. The beta ships for Apple Silicon only.</span><span lang="zh">暂时不能。内测版只提供 Apple Silicon 版本。</span></p></details>
-      <details><summary><span lang="en">Is it patented?</span><span lang="zh">有专利吗？</span></summary><p><span lang="en">Three U.S. provisional applications were filed pro se between September 2025 and May 2026, covering space-free whole-sentence decoding, provider-agnostic BYO-AI routing, and hardware-key-position layout decoding. The first has lapsed; two remain on file. Provisional applications are not granted patents and confer no enforceable rights.</span><span lang="zh">2025 年 9 月到 2026 年 5 月间自行递交了三项美国临时专利申请，涵盖无空格整句解码、不绑定服务商的 BYO-AI 路由、按键物理位置的键盘布局解码。第一项已失效，两项仍在案。临时申请不是授权专利，不产生可执行的权利。</span></p></details>
-    </div>
-  </div>
-</section>
-
-<section id="founder">
-  <div class="wrap">
-    <div class="founder">
-      <div>
-        <div class="eyebrow"><span lang="en">Who makes it</span><span lang="zh">谁在做</span></div>
-        <h2 style="margin:10px 0 14px"><span lang="en">One person, on the floor and in the code.</span><span lang="zh">一个人，在车间里，也在代码里。</span></h2>
-        <p><span lang="en">SpaceFreeIME is built by Jerry (Jinyu) Liu. He worked at Fuyao Glass America, first as a production intern in summer 2025 and later as a shift supervisor in 2026, where a Chinese-speaking supervisor and an English- and Spanish-speaking crew coordinated by text all day. He wrote the first prototype in September 2025 to stop switching keyboards himself. He is now a Master of Quantitative Management student at Duke University's Fuqua School of Business.</span><span lang="zh">SpaceFreeIME 由 Jerry（刘谨瑜）开发。他在 Fuyao Glass America 工作过，2025 年夏天是生产实习生，2026 年做轮班主管；那里的中文主管和英语、西语班组整天靠文字协调。2025 年 9 月他为了自己不再切键盘写了第一版原型。他现在是杜克大学 Fuqua 商学院量化管理硕士（MQM）在读。</span></p>
-        <p style="margin-top:12px"><span lang="en">The product is built with written specifications, tests and release gates. I use coding agents to implement ideas, then verify the result against fixed accuracy, performance and installation checks.</span><span lang="zh">产品从书面规格、测试和发布门槛开始。我用编程代理实现想法，再用固定的准确率、性能和装机检查核对结果。</span></p>
-      </div>
-      <div class="contact">
-        <div class="eyebrow"><span lang="en">Contact</span><span lang="zh">联系</span></div>
-        <p style="margin-top:10px"><a href="mailto:jl1545@duke.edu">jl1545@duke.edu</a></p>
-        <p style="margin-top:6px;color:var(--ink-3);font-size:.9rem"><span lang="en">Bug reports, beta questions, or a 15-minute call about how you type. We reply as beta capacity allows.</span><span lang="zh">报 bug、内测问题，或者聊 15 分钟你平时怎么打字。我们会按内测名额逐步回复。</span></p>
-        <p style="margin-top:14px;color:var(--ink-3);font-size:.9rem">O+AI LLC · Durham, North Carolina</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 O+AI LLC</span>
-    <span data-when="soon"><span lang="en">We run no text-processing server; what you type is not sent to us. No account is required for the local engine.</span><span lang="zh">我们没有处理文字的服务器，你打的内容不会发给我们。本地引擎不需要账号。</span></span>
-    <span data-when="open"><span lang="en">Typing data is collected by default to improve SpaceFree; password fields are never collected, and you can turn it off at any time. Activation needs a Duke Google account or a verified Duke email.</span><span lang="zh">默认收集打字数据用于改进；密码框不收集，可以随时关闭。激活需要杜克 Google 账号或验证过的杜克邮箱。</span></span>
-    <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh">隐私政策</span></a>
-  </div>
+  <div class="wrap"><span>O+AI LLC · Durham, North Carolina</span><span class="sp"></span><a href="privacy.html" data-i="privacy"></a><a href="support.html" data-i="support"></a><a href="mailto:jl1545@duke.edu" data-i="contact"></a><span class="duke" data-i="duke"></span></div>
 </footer>
 
-<script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById('langbtn');
-  function setLang(l){
-    root.setAttribute('data-lang',l); root.setAttribute('lang', l==='zh'?'zh-CN':'en');
-    btn.querySelectorAll('span').forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-l')===l); });
-    try{ localStorage.setItem('sf-lang', l); }catch(e){}
-  }
-  var initial='en';
-  try{
-    var q=new URLSearchParams(location.search).get('lang');
-    var saved=localStorage.getItem('sf-lang');
-    if(q==='zh'||q==='en') initial=q; else if(saved==='zh'||saved==='en') initial=saved;
-    else if((navigator.language||'').toLowerCase().indexOf('zh')===0) initial='zh';
-  }catch(e){}
-  setLang(initial);
-  btn.addEventListener('click', function(){ setLang(root.getAttribute('data-lang')==='zh'?'en':'zh'); });
+<div class="follow" id="follow">
+  <a class="btn primary" href="signup/" data-when="soon"><img class="px" data-kb="happy" alt=""><span data-i="ctaSoon"></span><span class="free" data-i="free"></span></a>
+  <a class="btn primary" href="download/?go=1" data-when="open"><img class="px" data-kb="happy" alt=""><span data-i="ctaOpen"></span><span class="free" data-i="free"></span></a>
+</div>
 
-  // Candidate-window mock-up: demonstration inputs and outputs, not captured engine output.
-  var EX=[
-    {in:'jintian de meeting gaidao mingtian le', out:'今天的 meeting 改到明天了。', alt:['今天的','今天']},
-    {in:'zhege proposal wo juede feichang bucuo, ship it tomorrow', out:'这个 proposal 我觉得非常不错，ship it tomorrow。', alt:['这个 proposal 我觉得','这个']},
-    {in:'wo zai kan tongjixue de shu, en la biblioteca', out:'我在看统计学的书，en la biblioteca。', alt:['我在看统计学的书','我在看']}
-  ];
-  var i=0, stream=document.getElementById('stream'), c1=document.getElementById('cand1'), c2=document.getElementById('cand2'), c3=document.getElementById('cand3');
-  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer=null;
-  function show(k){
-    if(timer){clearTimeout(timer);timer=null;}
-    var e=EX[k]; c2.textContent=e.alt[0]; c3.textContent=e.alt[1];
-    if(reduce){ stream.textContent=e.in; c1.textContent=e.out; return; }
-    stream.textContent=''; c1.textContent='…';
-    var j=0;
-    (function tick(){
-      if(j<=e.in.length){ stream.textContent=e.in.slice(0,j); j++; timer=setTimeout(tick, 42+Math.random()*60); }
-      else { timer=setTimeout(function(){ c1.textContent=e.out; timer=setTimeout(function(){ i=(i+1)%EX.length; show(i); }, 4200); }, 260); }
-    })();
+<script>
+var T = {
+en:{support:"Support",barSoon:"Public beta for Duke students · opening very soon · Sign up with your Duke email",barOpen:"The public beta for Duke students is open · Download for Mac",ctaSoonS:"Sign up",ctaOpenS:"Download",ctaSoon:"Sign up for the beta",ctaOpen:"Download for Mac",h1a:"Type every language.",h1b:"Switch none.",sub:"8 languages, one keyboard. Type them in one stream and SpaceFree writes the sentence you meant.",req:"FREE BETA · macOS 13+ · APPLE SILICON",app:"Messages",note:"Illustration, not a screen recording.",f1:"Typos? Still right.",f1d:"Miss a letter and keep going.",f2:"One key to translate.",f2d:"A mixed sentence in, clean English out.",f3:"Talk, get clean text.",f3d:"Say it your way. Filler words gone, lists in 1. 2. 3.",soon:"IN DEVELOPMENT",pH:"Your words stay yours.",p1:"The local engine runs on your Mac and works offline.",p2:"AI goes through your own ChatGPT account.",p3:"Password fields are off-limits.",p4:"We don't sell your data. No ads.",eH:"Your next sentence, in every language.",free:"FREE BETA",privacy:"Privacy",contact:"Contact",b1:"Just keep typing.",b2:"Hmm…",b3:"Got it!",b4:"No switching.",b5:"Translating…"},
+zh:{support:"帮助",barSoon:"杜克大学学生公测 · 马上开放下载 · 先用杜克邮箱登记",barOpen:"杜克大学学生公测已开放 · 下载 Mac 版",ctaSoonS:"登记",ctaOpenS:"下载",ctaSoon:"登记内测",ctaOpen:"下载 Mac 版",h1a:"所有语言，一口气打完。",h1b:"不用切换。",sub:"8 种语言，一个键盘。连着打，SpaceFree 直接给你想说的那句。",req:"免费内测 · macOS 13+ · Apple 芯片",app:"信息",note:"示意动画，不是录屏。",f1:"打错了，照样对。",f1d:"漏个字母，接着打。",f2:"一键翻译。",f2d:"中英混着的一句，变成整句英文。",f3:"张嘴说，出来就是干净的字。",f3d:"想怎么说就怎么说。嗯啊去掉，要点排成 1. 2. 3.",soon:"开发中",pH:"你打的字，还是你的。",p1:"本地引擎在你的 Mac 上跑，断网也能打。",p2:"AI 走你自己的 ChatGPT 账号。",p3:"密码框一个字都不碰。",p4:"不卖数据，不打广告。",eH:"下一句话，用你会的所有语言说。",free:"免费内测",privacy:"隐私",contact:"联系我们",b1:"接着打就行。",b2:"嗯……",b3:"好了！",b4:"一次没切换。",b5:"翻译中……"},
+es:{support:"Ayuda",barSoon:"Beta pública para estudiantes de Duke · muy pronto · Regístrate con tu correo de Duke",barOpen:"La beta pública para estudiantes de Duke ya está abierta · Descargar para Mac",ctaSoonS:"Registrarse",ctaOpenS:"Descargar",ctaSoon:"Únete a la beta",ctaOpen:"Descargar para Mac",h1a:"Escribe en todos tus idiomas.",h1b:"Sin cambiar.",sub:"8 idiomas, un teclado. Escríbelos de corrido y SpaceFree escribe la frase que querías.",req:"BETA GRATIS · macOS 13+ · APPLE SILICON",app:"Mensajes",note:"Ilustración, no una grabación.",f1:"¿Errores? Sale bien igual.",f1d:"Te comes una letra y sigues.",f2:"Traduce con una tecla.",f2d:"Entra una frase mezclada, sale inglés limpio.",f3:"Habla y obtén texto limpio.",f3d:"Dilo a tu manera. Sin muletillas, listas en 1. 2. 3.",soon:"EN DESARROLLO",pH:"Tus palabras siguen siendo tuyas.",p1:"El motor local funciona en tu Mac, también sin conexión.",p2:"La IA usa tu propia cuenta de ChatGPT.",p3:"Nunca toca los campos de contraseña.",p4:"No vendemos tus datos. Sin anuncios.",eH:"Tu próxima frase, en todos tus idiomas.",free:"BETA GRATIS",privacy:"Privacidad",contact:"Contacto",b1:"Tú sigue escribiendo.",b2:"Mmm…",b3:"¡Listo!",b4:"Sin cambiar nada.",b5:"Traduciendo…"},
+fr:{support:"Aide",barSoon:"Bêta publique pour les étudiants de Duke · très bientôt · Inscrivez-vous avec votre e-mail Duke",barOpen:"La bêta publique pour les étudiants de Duke est ouverte · Télécharger pour Mac",ctaSoonS:"S'inscrire",ctaOpenS:"Télécharger",ctaSoon:"Rejoindre la bêta",ctaOpen:"Télécharger pour Mac",h1a:"Tapez dans toutes vos langues.",h1b:"Sans changer.",sub:"8 langues, un clavier. Tapez d'une traite, SpaceFree écrit la phrase voulue.",req:"BÊTA GRATUITE · macOS 13+ · PUCE APPLE",app:"Messages",note:"Illustration, pas un enregistrement.",f1:"Une faute ? Toujours juste.",f1d:"Une lettre oubliée, on continue.",f2:"Traduire en une touche.",f2d:"Une phrase mélangée entre, un anglais propre sort.",f3:"Parlez, obtenez un texte propre.",f3d:"Dites-le à votre façon. Sans « euh », listes en 1. 2. 3.",soon:"EN DÉVELOPPEMENT",pH:"Vos mots restent à vous.",p1:"Le moteur local tourne sur votre Mac, même hors ligne.",p2:"L'IA passe par votre propre compte ChatGPT.",p3:"Les champs de mot de passe sont intouchables.",p4:"Nous ne vendons pas vos données. Pas de pub.",eH:"Votre prochaine phrase, dans toutes vos langues.",free:"BÊTA GRATUITE",privacy:"Confidentialité",contact:"Contact",b1:"Continuez à taper.",b2:"Hmm…",b3:"C'est bon !",b4:"Aucun changement.",b5:"Traduction…"},
+de:{support:"Hilfe",barSoon:"Öffentliche Beta für Duke-Studierende · sehr bald · Mit Duke-E-Mail anmelden",barOpen:"Die öffentliche Beta für Duke-Studierende ist offen · Für Mac laden",ctaSoonS:"Anmelden",ctaOpenS:"Laden",ctaSoon:"Zur Beta anmelden",ctaOpen:"Für Mac laden",h1a:"Tippe in allen Sprachen.",h1b:"Ohne Umschalten.",sub:"8 Sprachen, eine Tastatur. Tippe in einem Zug, SpaceFree schreibt den Satz, den du meinst.",req:"KOSTENLOSE BETA · macOS 13+ · APPLE SILICON",app:"Nachrichten",note:"Illustration, keine Aufnahme.",f1:"Vertippt? Trotzdem richtig.",f1d:"Buchstabe vergessen, einfach weiter.",f2:"Übersetzen per Taste.",f2d:"Ein gemischter Satz rein, sauberes Englisch raus.",f3:"Sprich, bekomm sauberen Text.",f3d:"Sag es, wie du willst. Ohne „äh“, Listen als 1. 2. 3.",soon:"IN ENTWICKLUNG",pH:"Deine Worte bleiben deine.",p1:"Die lokale Engine läuft auf deinem Mac, auch offline.",p2:"KI läuft über dein eigenes ChatGPT-Konto.",p3:"Passwortfelder sind tabu.",p4:"Wir verkaufen keine Daten. Keine Werbung.",eH:"Dein nächster Satz, in all deinen Sprachen.",free:"GRATIS BETA",privacy:"Datenschutz",contact:"Kontakt",b1:"Tipp einfach weiter.",b2:"Hmm…",b3:"Fertig!",b4:"Kein Umschalten.",b5:"Übersetze…"},
+ja:{support:"サポート",barSoon:"Duke 学生向け公開ベータ · まもなく公開 · Duke のメールで登録",barOpen:"Duke 学生向け公開ベータを公開中 · Mac 版をダウンロード",ctaSoonS:"登録",ctaOpenS:"ダウンロード",ctaSoon:"ベータに登録",ctaOpen:"Mac 版をダウンロード",h1a:"どの言語も、そのまま打つ。",h1b:"切り替えなし。",sub:"8 つの言語を、ひとつのキーボードで。続けて打てば、言いたい一文に。",req:"無料ベータ · macOS 13+ · APPLE シリコン",app:"メッセージ",note:"イメージです。画面録画ではありません。",f1:"打ち間違えても、ちゃんと正しく。",f1d:"一文字抜けても、そのまま続けて。",f2:"ワンキーで翻訳。",f2d:"混ざった一文が、きれいな英語に。",f3:"話すだけで、きれいな文章に。",f3d:"思うままに話して。「えーと」は消え、要点は 1. 2. 3. に。",soon:"開発中",pH:"あなたの言葉は、あなたのもの。",p1:"ローカルエンジンは Mac の上で動き、オフラインでも使えます。",p2:"AI はあなた自身の ChatGPT アカウントを使います。",p3:"パスワード欄には触れません。",p4:"データは売りません。広告もありません。",eH:"次の一文を、すべての言語で。",free:"無料ベータ",privacy:"プライバシー",contact:"お問い合わせ",b1:"そのまま打ってね。",b2:"うーん…",b3:"できた！",b4:"切り替えゼロ。",b5:"翻訳中…"},
+it:{support:"Assistenza",barSoon:"Beta pubblica per gli studenti Duke · a brevissimo · Iscriviti con la tua email Duke",barOpen:"La beta pubblica per gli studenti Duke è aperta · Scarica per Mac",ctaSoonS:"Iscriviti",ctaOpenS:"Scarica",ctaSoon:"Iscriviti alla beta",ctaOpen:"Scarica per Mac",h1a:"Scrivi in tutte le tue lingue.",h1b:"Senza cambiare.",sub:"8 lingue, una tastiera. Scrivi tutto di fila e SpaceFree scrive la frase che volevi.",req:"BETA GRATUITA · macOS 13+ · APPLE SILICON",app:"Messaggi",note:"Illustrazione, non una registrazione.",f1:"Un errore? Esce giusto lo stesso.",f1d:"Salti una lettera e vai avanti.",f2:"Traduci con un tasto.",f2d:"Entra una frase mista, esce inglese pulito.",f3:"Parla, ottieni testo pulito.",f3d:"Dillo a modo tuo. Niente intercalari, elenchi in 1. 2. 3.",soon:"IN SVILUPPO",pH:"Le tue parole restano tue.",p1:"Il motore locale gira sul tuo Mac, anche offline.",p2:"L'IA usa il tuo account ChatGPT.",p3:"Non tocca mai i campi password.",p4:"Non vendiamo i tuoi dati. Niente pubblicità.",eH:"La tua prossima frase, in tutte le tue lingue.",free:"BETA GRATUITA",privacy:"Privacy",contact:"Contatti",b1:"Continua a scrivere.",b2:"Mmm…",b3:"Fatto!",b4:"Nessun cambio.",b5:"Traduco…"},
+hi:{support:"सहायता",barSoon:"Duke छात्रों के लिए पब्लिक बीटा · बहुत जल्द · अपने Duke ईमेल से साइन अप करें",barOpen:"Duke छात्रों के लिए पब्लिक बीटा खुल गया है · Mac के लिए डाउनलोड करें",ctaSoonS:"साइन अप",ctaOpenS:"डाउनलोड",ctaSoon:"बीटा के लिए साइन अप करें",ctaOpen:"Mac के लिए डाउनलोड करें",h1a:"हर भाषा में टाइप करें।",h1b:"बिना स्विच किए।",sub:"8 भाषाएँ, एक कीबोर्ड। लगातार टाइप करें, SpaceFree वही वाक्य लिखेगा जो आप कहना चाहते थे।",req:"मुफ़्त बीटा · macOS 13+ · APPLE SILICON",app:"Messages",note:"सिर्फ़ उदाहरण, स्क्रीन रिकॉर्डिंग नहीं।",f1:"टाइपो? फिर भी सही।",f1d:"एक अक्षर छूटा, बस लिखते रहें।",f2:"एक बटन से अनुवाद।",f2d:"मिला-जुला वाक्य अंदर, साफ़ अंग्रेज़ी बाहर।",f3:"बोलें, साफ़ टेक्स्ट पाएँ।",f3d:"जैसे चाहें बोलें। \"उम्म\" हटेगा, सूची 1. 2. 3. में।",soon:"विकास में",pH:"आपके शब्द, आपके ही रहेंगे।",p1:"लोकल इंजन आपके Mac पर चलता है, ऑफ़लाइन भी।",p2:"AI आपके अपने ChatGPT अकाउंट से चलता है।",p3:"पासवर्ड फ़ील्ड को कभी नहीं छूता।",p4:"हम आपका डेटा नहीं बेचते। कोई विज्ञापन नहीं।",eH:"आपका अगला वाक्य, हर भाषा में।",free:"मुफ़्त बीटा",privacy:"गोपनीयता",contact:"संपर्क",b1:"बस टाइप करते रहें।",b2:"हम्म…",b3:"हो गया!",b4:"कोई स्विच नहीं।",b5:"अनुवाद…"}
+};
+// 12/18：下载给所有人，激活要 Duke 邮箱 + 验证码；隐私按 privacy.html（2026-11-test1）写，不多说
+var T2 = {
+en:{barSoon:"Free public beta for Duke students · opening very soon · Sign up with your Duke email",barOpen:"The free beta is open · Download for Mac, activate with your Duke email",who:"Anyone can download. To start typing, activate with your Duke email and the one-time code we send you.",pH:"Your words stay yours.",pSub:"Here is exactly what goes where.",pLink:"Read the full privacy notice →",r1t:"On your Mac",r1:"Typing is processed on your Mac, and your typing records stay on it.",r2t:"AI, only if you turn it on",r2:"Off by default. Turned on, the letters you type go from your Mac straight to OpenAI through your own ChatGPT account. Not through our servers.",r3t:"Usage stats, only if you agree",r3:"Off by default. Counts only, like characters per day. What you type and the app you type in are never sent.",r4t:"Password fields",r4:"Password fields and password managers: nothing recorded, nothing sent to AI. A code typed into an ordinary text box may not be recognized.",r5t:"Your Duke email",r5:"Used to activate SpaceFree. We email you a one-time code.",r6t:"Never",r6:"We don't sell your data. No ads.",duke:"SpaceFree is an independent product, not affiliated with or endorsed by Duke University."},
+zh:{barSoon:"杜克大学学生免费公测 · 马上开放下载 · 先用杜克邮箱登记",barOpen:"免费内测已开放 · 下载 Mac 版，用杜克邮箱激活",who:"谁都能下载。想开始打字，用杜克邮箱激活，我们会发一个验证码给你。",pH:"你打的字，还是你的。",pSub:"什么东西去哪儿，说清楚。",pLink:"看完整隐私说明 →",r1t:"在你的 Mac 上",r1:"打字在你的 Mac 上处理，打字记录也只存在你的 Mac 上。",r2t:"AI：你打开才有",r2:"默认关。打开后，你正在打的字母从你的 Mac 直接发给 OpenAI，用的是你自己的 ChatGPT 账号，不经过我们的服务器。",r3t:"使用统计：你同意才有",r3:"默认关。只有数字，比如一天打了多少字。你打的内容、在哪个 App 里打，都不发。",r4t:"密码框",r4:"密码框和密码管理器里：什么都不记，什么都不发给 AI。普通输入框里打的验证码不一定认得出来。",r5t:"你的杜克邮箱",r5:"只用来激活 SpaceFree：我们给你发一个一次性验证码。",r6t:"绝不",r6:"不卖数据，不打广告。",duke:"SpaceFree 是独立产品，与杜克大学没有隶属关系，也未获其背书。"},
+es:{barSoon:"Beta pública gratis para estudiantes de Duke · muy pronto · Regístrate con tu correo de Duke",barOpen:"La beta gratis ya está abierta · Descarga para Mac y actívala con tu correo de Duke",who:"Cualquiera puede descargarlo. Para empezar, actívalo con tu correo de Duke y el código que te enviamos.",pH:"Tus palabras siguen siendo tuyas.",pSub:"Esto es exactamente lo que va a cada sitio.",pLink:"Lee el aviso de privacidad completo →",r1t:"En tu Mac",r1:"Lo que escribes se procesa en tu Mac, y tus registros de escritura se quedan ahí.",r2t:"IA, solo si la activas",r2:"Desactivada por defecto. Si la activas, las letras que escribes van de tu Mac directo a OpenAI con tu propia cuenta de ChatGPT. No pasan por nuestros servidores.",r3t:"Estadísticas, solo si aceptas",r3:"Desactivadas por defecto. Solo números, como caracteres por día. Nunca se envía lo que escribes ni la app donde lo escribes.",r4t:"Contraseñas",r4:"En campos de contraseña y gestores de contraseñas no se guarda nada ni se envía nada a la IA. Un código escrito en un cuadro de texto normal puede no reconocerse.",r5t:"Tu correo de Duke",r5:"Sirve para activar SpaceFree. Te enviamos un código de un solo uso.",r6t:"Nunca",r6:"No vendemos tus datos. Sin anuncios.",duke:"SpaceFree es un producto independiente, sin afiliación ni respaldo de la Universidad de Duke."},
+fr:{barSoon:"Bêta publique gratuite pour les étudiants de Duke · très bientôt · Inscrivez-vous avec votre e-mail Duke",barOpen:"La bêta gratuite est ouverte · Téléchargez pour Mac, activez avec votre e-mail Duke",who:"Tout le monde peut télécharger. Pour taper, activez avec votre e-mail Duke et le code à usage unique qu'on vous envoie.",pH:"Vos mots restent à vous.",pSub:"Voici exactement ce qui va où.",pLink:"Lire la politique de confidentialité complète →",r1t:"Sur votre Mac",r1:"La saisie est traitée sur votre Mac, et vos historiques de frappe y restent.",r2t:"L'IA, seulement si vous l'activez",r2:"Désactivée par défaut. Activée, les lettres que vous tapez partent de votre Mac directement vers OpenAI via votre propre compte ChatGPT. Pas par nos serveurs.",r3t:"Statistiques, seulement si vous acceptez",r3:"Désactivées par défaut. Des chiffres seulement, comme les caractères par jour. Ce que vous tapez et l'app utilisée ne sont jamais envoyés.",r4t:"Mots de passe",r4:"Champs de mot de passe et gestionnaires : rien n'est enregistré, rien n'est envoyé à l'IA. Un code tapé dans un champ ordinaire peut ne pas être reconnu.",r5t:"Votre e-mail Duke",r5:"Sert à activer SpaceFree. On vous envoie un code à usage unique.",r6t:"Jamais",r6:"Nous ne vendons pas vos données. Pas de pub.",duke:"SpaceFree est un produit indépendant, sans lien avec l'Université Duke ni soutien de sa part."},
+de:{barSoon:"Kostenlose öffentliche Beta für Duke-Studierende · sehr bald · Mit Duke-E-Mail anmelden",barOpen:"Die kostenlose Beta ist offen · Für Mac laden, mit Duke-E-Mail aktivieren",who:"Laden kann jeder. Zum Tippen aktivierst du mit deiner Duke-E-Mail und dem Einmalcode, den wir dir schicken.",pH:"Deine Worte bleiben deine.",pSub:"So genau geht was wohin.",pLink:"Vollständige Datenschutzerklärung lesen →",r1t:"Auf deinem Mac",r1:"Getipptes wird auf deinem Mac verarbeitet, deine Tipp-Protokolle bleiben dort.",r2t:"KI, nur wenn du sie einschaltest",r2:"Standardmäßig aus. Eingeschaltet gehen die getippten Buchstaben von deinem Mac direkt an OpenAI, über dein eigenes ChatGPT-Konto. Nicht über unsere Server.",r3t:"Nutzungsstatistik, nur mit Zustimmung",r3:"Standardmäßig aus. Nur Zahlen, etwa Zeichen pro Tag. Was du tippst und in welcher App, wird nie gesendet.",r4t:"Passwortfelder",r4:"In Passwortfeldern und Passwortmanagern wird nichts gespeichert und nichts an die KI gesendet. Ein Code in einem normalen Textfeld wird eventuell nicht erkannt.",r5t:"Deine Duke-E-Mail",r5:"Dient zur Aktivierung von SpaceFree. Wir schicken dir einen Einmalcode.",r6t:"Niemals",r6:"Wir verkaufen keine Daten. Keine Werbung.",duke:"SpaceFree ist ein unabhängiges Produkt, nicht mit der Duke University verbunden oder von ihr unterstützt."},
+ja:{barSoon:"Duke 学生向け無料公開ベータ · まもなく公開 · Duke のメールで登録",barOpen:"無料ベータ公開中 · Mac 版をダウンロードして Duke のメールで有効化",who:"ダウンロードは誰でもできます。使い始めるには Duke のメールで有効化し、届いた確認コードを入力します。",pH:"あなたの言葉は、あなたのもの。",pSub:"何がどこへ行くのか、はっきり書きます。",pLink:"プライバシー通知の全文を読む →",r1t:"あなたの Mac の上で",r1:"入力は Mac の上で処理され、入力記録も Mac に残ります。",r2t:"AI はオンにしたときだけ",r2:"初期設定はオフ。オンにすると、入力中の文字が Mac から直接 OpenAI へ、あなた自身の ChatGPT アカウントで送られます。私たちのサーバーは通りません。",r3t:"利用統計は同意したときだけ",r3:"初期設定はオフ。1日の文字数などの数字だけ。入力した内容や使ったアプリは送りません。",r4t:"パスワード欄",r4:"パスワード欄とパスワード管理アプリでは、何も記録せず AI にも送りません。普通の入力欄のコードは認識できないことがあります。",r5t:"あなたの Duke メール",r5:"SpaceFree の有効化に使います。ワンタイムコードをお送りします。",r6t:"しないこと",r6:"データは売りません。広告もありません。",duke:"SpaceFree は独立した製品で、Duke 大学とは関係がなく、その推薦も受けていません。"},
+it:{barSoon:"Beta pubblica gratuita per gli studenti Duke · a brevissimo · Iscriviti con la tua email Duke",barOpen:"La beta gratuita è aperta · Scarica per Mac e attiva con la tua email Duke",who:"Chiunque può scaricarlo. Per iniziare, attivalo con la tua email Duke e il codice monouso che ti mandiamo.",pH:"Le tue parole restano tue.",pSub:"Ecco esattamente cosa va dove.",pLink:"Leggi l'informativa privacy completa →",r1t:"Sul tuo Mac",r1:"Quello che scrivi viene elaborato sul tuo Mac, e i registri di scrittura restano lì.",r2t:"IA, solo se la accendi",r2:"Spenta di default. Se la accendi, le lettere che scrivi vanno dal tuo Mac direttamente a OpenAI con il tuo account ChatGPT. Non passano dai nostri server.",r3t:"Statistiche, solo se accetti",r3:"Spente di default. Solo numeri, come i caratteri al giorno. Quello che scrivi e l'app in cui scrivi non vengono mai inviati.",r4t:"Password",r4:"Nei campi password e nei gestori di password non si registra nulla e non si invia nulla all'IA. Un codice scritto in una normale casella di testo potrebbe non essere riconosciuto.",r5t:"La tua email Duke",r5:"Serve ad attivare SpaceFree. Ti mandiamo un codice monouso.",r6t:"Mai",r6:"Non vendiamo i tuoi dati. Niente pubblicità.",duke:"SpaceFree è un prodotto indipendente, non affiliato né approvato dalla Duke University."},
+hi:{barSoon:"Duke छात्रों के लिए मुफ़्त पब्लिक बीटा · बहुत जल्द · अपने Duke ईमेल से साइन अप करें",barOpen:"मुफ़्त बीटा खुल गया है · Mac के लिए डाउनलोड करें, Duke ईमेल से एक्टिवेट करें",who:"डाउनलोड कोई भी कर सकता है। टाइप शुरू करने के लिए अपने Duke ईमेल और हमारे भेजे एक-बार के कोड से एक्टिवेट करें।",pH:"आपके शब्द, आपके ही रहेंगे।",pSub:"क्या कहाँ जाता है, साफ़-साफ़।",pLink:"पूरी गोपनीयता सूचना पढ़ें →",r1t:"आपके Mac पर",r1:"टाइपिंग आपके Mac पर प्रोसेस होती है, और टाइपिंग रिकॉर्ड वहीं रहते हैं।",r2t:"AI, सिर्फ़ आपके चालू करने पर",r2:"डिफ़ॉल्ट रूप से बंद। चालू करने पर, आपके टाइप किए अक्षर आपके Mac से सीधे OpenAI को आपके अपने ChatGPT अकाउंट से जाते हैं। हमारे सर्वर से नहीं।",r3t:"उपयोग आँकड़े, सिर्फ़ आपकी सहमति से",r3:"डिफ़ॉल्ट रूप से बंद। सिर्फ़ गिनती, जैसे रोज़ के अक्षर। आप क्या टाइप करते हैं और किस ऐप में, यह कभी नहीं भेजा जाता।",r4t:"पासवर्ड फ़ील्ड",r4:"पासवर्ड फ़ील्ड और पासवर्ड मैनेजर में कुछ रिकॉर्ड नहीं होता, AI को कुछ नहीं जाता। सामान्य टेक्स्ट बॉक्स में टाइप किया कोड शायद पहचाना न जाए।",r5t:"आपका Duke ईमेल",r5:"SpaceFree एक्टिवेट करने के लिए। हम आपको एक-बार का कोड भेजते हैं।",r6t:"कभी नहीं",r6:"हम आपका डेटा नहीं बेचते। कोई विज्ञापन नहीं।",duke:"SpaceFree एक स्वतंत्र उत्पाद है, Duke University से संबद्ध या समर्थित नहीं।"}
+};
+Object.keys(T2).forEach(function(k){ for (var x in T2[k]) T[k][x] = T2[k][x]; });
+// 12/18 晚：标题改「No switching keyboards」、加「跟 AI 打交道尤其好用」；语音已上线，放到第二块；顶部加 Privacy
+var T3 = {
+en:{h1b:"No switching keyboards.",sub:"8 languages in one stream, and SpaceFree writes the sentence you meant. Especially handy for talking to AI, long prompts or quick replies.",tK:"TYPING",vK:"VOICE",vH:"Hold a key. Talk. Get clean text.",vSub:"Say it any way, in any mix of languages. Filler words go, lists come out as 1. 2. 3., ready to send to AI.",vApp:"AI chat",vb1:"Hold and talk.",vb2:"Listening…",vb3:"Tidying up…",vb4:"Ready to send.",also:"ALSO",r7t:"Voice",r7:"Speech is turned into text on your Mac. To tidy it up, the text goes to AI through your own ChatGPT account."},
+zh:{h1b:"不用切换键盘。",sub:"8 种语言连着打，SpaceFree 直接给你想说的那句。跟 AI 打交道时尤其好用，长 prompt、短回复都行。",tK:"打字输入",vK:"语音输入",vH:"按住说话，出来就是干净的字。",vSub:"怎么说都行，几种语言混着说也行。嗯啊去掉，要点排成 1. 2. 3.，直接发给 AI。",vApp:"AI 对话",vb1:"按住就说。",vb2:"在听……",vb3:"整理中……",vb4:"可以发了。",also:"还有",r7t:"语音",r7:"说的话在你的 Mac 上转成文字。整理文字时，文字通过你自己的 ChatGPT 账号发给 AI。"},
+es:{h1b:"Sin cambiar de teclado.",sub:"8 idiomas de corrido, y SpaceFree escribe la frase que querías. Ideal para hablar con la IA, prompts largos o respuestas cortas.",tK:"ESCRITURA",vK:"VOZ",vH:"Mantén una tecla. Habla. Texto limpio.",vSub:"Dilo como quieras, mezclando idiomas. Sin muletillas, listas en 1. 2. 3., listo para la IA.",vApp:"Chat con IA",vb1:"Mantén y habla.",vb2:"Escuchando…",vb3:"Ordenando…",vb4:"Listo para enviar.",also:"ADEMÁS",r7t:"Voz",r7:"Tu voz se convierte en texto en tu Mac. Para pulirlo, el texto va a la IA con tu propia cuenta de ChatGPT."},
+fr:{h1b:"Sans changer de clavier.",sub:"8 langues d'une traite, et SpaceFree écrit la phrase voulue. Idéal pour parler à l'IA, prompts longs ou réponses courtes.",tK:"SAISIE",vK:"VOIX",vH:"Maintenez une touche. Parlez. Texte propre.",vSub:"Dites-le comme vous voulez, en mélangeant les langues. Sans « euh », listes en 1. 2. 3., prêt pour l'IA.",vApp:"Chat IA",vb1:"Maintenez et parlez.",vb2:"J'écoute…",vb3:"Je range…",vb4:"Prêt à envoyer.",also:"AUSSI",r7t:"Voix",r7:"Votre voix devient du texte sur votre Mac. Pour le mettre au propre, le texte part vers l'IA via votre propre compte ChatGPT."},
+de:{h1b:"Ohne Tastatur zu wechseln.",sub:"8 Sprachen in einem Zug, und SpaceFree schreibt den Satz, den du meinst. Besonders praktisch mit KI, für lange Prompts oder kurze Antworten.",tK:"TIPPEN",vK:"SPRACHE",vH:"Taste halten. Sprechen. Sauberer Text.",vSub:"Sag es, wie du willst, auch gemischt. Ohne „äh“, Listen als 1. 2. 3., fertig für die KI.",vApp:"KI-Chat",vb1:"Halten und reden.",vb2:"Ich höre…",vb3:"Räume auf…",vb4:"Fertig zum Senden.",also:"AUSSERDEM",r7t:"Sprache",r7:"Gesprochenes wird auf deinem Mac zu Text. Zum Aufräumen geht der Text über dein eigenes ChatGPT-Konto an die KI."},
+ja:{h1b:"キーボードの切り替えなし。",sub:"8 つの言語を続けて打てば、言いたい一文に。AI とのやりとりに特に便利。長いプロンプトにも、短い返信にも。",tK:"タイピング",vK:"音声入力",vH:"キーを押して話すだけ。きれいな文章に。",vSub:"言い方も言語の混ぜ方も自由。「えーと」は消え、要点は 1. 2. 3. に。そのまま AI へ。",vApp:"AI チャット",vb1:"押して話そう。",vb2:"聞いてるよ…",vb3:"整えてるよ…",vb4:"送信できるよ。",also:"ほかにも",r7t:"音声",r7:"話した言葉は Mac の上で文字になります。整えるときは、その文字があなた自身の ChatGPT アカウントで AI に送られます。"},
+it:{h1b:"Senza cambiare tastiera.",sub:"8 lingue tutte di fila, e SpaceFree scrive la frase che volevi. Perfetto per parlare con l'IA, prompt lunghi o risposte brevi.",tK:"SCRITTURA",vK:"VOCE",vH:"Tieni premuto un tasto. Parla. Testo pulito.",vSub:"Dillo come vuoi, anche mescolando le lingue. Niente intercalari, elenchi in 1. 2. 3., pronto per l'IA.",vApp:"Chat IA",vb1:"Tieni e parla.",vb2:"Ascolto…",vb3:"Sistemo…",vb4:"Pronto da inviare.",also:"INOLTRE",r7t:"Voce",r7:"La tua voce diventa testo sul tuo Mac. Per sistemarlo, il testo va all'IA con il tuo account ChatGPT."},
+hi:{h1b:"कीबोर्ड बदले बिना।",sub:"8 भाषाएँ एक साथ टाइप करें, SpaceFree वही वाक्य लिखेगा जो आप कहना चाहते थे। AI से बात करते समय ख़ास तौर पर काम का, लंबे प्रॉम्प्ट हों या छोटे जवाब।",tK:"टाइपिंग",vK:"आवाज़",vH:"बटन दबाए रखें। बोलें। साफ़ टेक्स्ट पाएँ।",vSub:"जैसे चाहें बोलें, भाषाएँ मिलाकर भी। \"उम्म\" हटेगा, सूची 1. 2. 3. में, सीधे AI के लिए तैयार।",vApp:"AI चैट",vb1:"दबाकर बोलें।",vb2:"सुन रहा हूँ…",vb3:"साफ़ कर रहा हूँ…",vb4:"भेजने के लिए तैयार।",also:"और भी",r7t:"आवाज़",r7:"आपकी आवाज़ आपके Mac पर टेक्स्ट बनती है। उसे साफ़ करने के लिए टेक्स्ट आपके अपने ChatGPT अकाउंट से AI को जाता है।"}
+};
+Object.keys(T3).forEach(function(k){ for (var x in T3[k]) T[k][x] = T3[k][x]; });
+// 12/19 Penny：「打错了没关系」；首屏不说「谁都能下载」；隐私照她的话改，AI 和使用统计都默认开
+var T4 = {
+en:{f1:"Typos? No problem.",who:"Activate with your Duke email. We'll send a one-time code to your Duke inbox.",
+ r1:"What you type is processed on your Mac and stays on your Mac.",
+ r2t:"AI, on by default",r2:"The letters you type go from your Mac straight to OpenAI through your own ChatGPT account. Not through our servers. You can turn it off in settings.",
+ r3t:"Usage stats, on by default",r3:"We only see numbers, like how many characters you typed in a day, or whether you kept a fix SpaceFree made. What you type and which app you type in are never sent to us.",
+ r4:"We never learn any of your passwords. In password fields and password managers nothing is recorded and nothing goes to AI.",
+ r5:"The beta is open to Duke students for now. You activate SpaceFree with a one-time code we send to your Duke email.",
+ r6:"What you type is never sent to us. We don't sell data. No ads."},
+zh:{f1:"打错了，没关系。",who:"需要你的杜克邮箱来激活，我们会把验证码发到你的杜克邮箱。",
+ r1:"你打的字在你的 Mac 上处理，也存在你的 Mac 上。",
+ r2t:"AI：默认打开",r2:"你正在打的字母从你的 Mac 直接发给 OpenAI，用的是你自己的 ChatGPT 账号，不经过我们的服务器。设置里可以关。",
+ r3t:"使用统计：默认打开",r3:"我们只看得到数字，比如你一天打了多少字、有没有接受输入法帮你改的字。你打的内容、在哪个 App 里打的，都不会发给我们。",
+ r4:"我们不会得知你的任何密码。密码框和密码管理器里打的字，什么都不记，也不发给 AI。",
+ r5:"目前内测只开放给杜克学生。激活要用验证码，我们会发到你的杜克邮箱。",
+ r6:"你打的内容不会发给我们。不卖数据，不打广告。"},
+es:{f1:"¿Errores? No pasa nada.",who:"Actívalo con tu correo de Duke. Te enviaremos un código de un solo uso a tu correo de Duke.",
+ r1:"Lo que escribes se procesa en tu Mac y se queda en tu Mac.",
+ r2t:"IA, activada por defecto",r2:"Las letras que escribes van de tu Mac directo a OpenAI con tu propia cuenta de ChatGPT. No pasan por nuestros servidores. Puedes desactivarla en ajustes.",
+ r3t:"Estadísticas, activadas por defecto",r3:"Solo vemos números, como cuántos caracteres escribiste en un día o si aceptaste una corrección de SpaceFree. Nunca nos llega lo que escribes ni la app donde lo escribes.",
+ r4:"Nunca conocemos tus contraseñas. En campos de contraseña y gestores de contraseñas no se guarda nada ni se envía nada a la IA.",
+ r5:"Por ahora la beta es solo para estudiantes de Duke. Se activa con un código que enviamos a tu correo de Duke.",
+ r6:"Lo que escribes nunca nos llega. No vendemos datos. Sin anuncios."},
+fr:{f1:"Une faute ? Pas grave.",who:"Activez avec votre e-mail Duke. On vous envoie un code à usage unique sur votre adresse Duke.",
+ r1:"Ce que vous tapez est traité sur votre Mac et reste sur votre Mac.",
+ r2t:"L'IA, activée par défaut",r2:"Les lettres que vous tapez partent de votre Mac directement vers OpenAI via votre propre compte ChatGPT. Pas par nos serveurs. Vous pouvez la désactiver dans les réglages.",
+ r3t:"Statistiques, activées par défaut",r3:"Nous ne voyons que des chiffres, comme le nombre de caractères tapés par jour ou si vous avez gardé une correction de SpaceFree. Ce que vous tapez et l'app utilisée ne nous sont jamais envoyés.",
+ r4:"Nous ne connaissons jamais vos mots de passe. Dans les champs de mot de passe et les gestionnaires, rien n'est enregistré et rien ne part vers l'IA.",
+ r5:"La bêta est ouverte aux étudiants de Duke pour l'instant. On l'active avec un code envoyé à votre e-mail Duke.",
+ r6:"Ce que vous tapez ne nous est jamais envoyé. Nous ne vendons pas de données. Pas de pub."},
+de:{f1:"Vertippt? Kein Problem.",who:"Aktiviere mit deiner Duke-E-Mail. Wir schicken dir einen Einmalcode an deine Duke-Adresse.",
+ r1:"Was du tippst, wird auf deinem Mac verarbeitet und bleibt auf deinem Mac.",
+ r2t:"KI, standardmäßig an",r2:"Die getippten Buchstaben gehen von deinem Mac direkt an OpenAI, über dein eigenes ChatGPT-Konto. Nicht über unsere Server. In den Einstellungen abschaltbar.",
+ r3t:"Nutzungsstatistik, standardmäßig an",r3:"Wir sehen nur Zahlen, etwa wie viele Zeichen du am Tag getippt hast oder ob du eine Korrektur von SpaceFree übernommen hast. Was du tippst und in welcher App, wird nie an uns gesendet.",
+ r4:"Deine Passwörter erfahren wir nie. In Passwortfeldern und Passwortmanagern wird nichts gespeichert und nichts an die KI gesendet.",
+ r5:"Die Beta ist vorerst nur für Duke-Studierende. Aktiviert wird mit einem Code, den wir an deine Duke-E-Mail schicken.",
+ r6:"Was du tippst, wird nie an uns gesendet. Wir verkaufen keine Daten. Keine Werbung."},
+ja:{f1:"打ち間違えても、大丈夫。",who:"Duke のメールで有効化します。確認コードを Duke のメールに送ります。",
+ r1:"入力した文字は Mac の上で処理され、Mac に保存されます。",
+ r2t:"AI は初期設定でオン",r2:"入力中の文字は Mac から直接 OpenAI へ、あなた自身の ChatGPT アカウントで送られます。私たちのサーバーは通りません。設定でオフにできます。",
+ r3t:"利用統計は初期設定でオン",r3:"私たちに届くのは数字だけ。たとえば 1 日の文字数や、SpaceFree の修正を採用したかどうか。入力した内容や使ったアプリは送られません。",
+ r4:"あなたのパスワードを私たちが知ることはありません。パスワード欄とパスワード管理アプリでは何も記録せず、AI にも送りません。",
+ r5:"ベータ版は今のところ Duke の学生だけ。Duke のメールに届く確認コードで有効化します。",
+ r6:"入力した内容は私たちに送られません。データは売りません。広告もありません。"},
+it:{f1:"Un errore? Nessun problema.",who:"Attivalo con la tua email Duke. Ti mandiamo un codice monouso alla tua email Duke.",
+ r1:"Quello che scrivi viene elaborato sul tuo Mac e resta sul tuo Mac.",
+ r2t:"IA, attiva di default",r2:"Le lettere che scrivi vanno dal tuo Mac direttamente a OpenAI con il tuo account ChatGPT. Non passano dai nostri server. Puoi spegnerla nelle impostazioni.",
+ r3t:"Statistiche, attive di default",r3:"Vediamo solo numeri, come quanti caratteri hai scritto in un giorno o se hai tenuto una correzione di SpaceFree. Quello che scrivi e l'app in cui scrivi non ci arrivano mai.",
+ r4:"Non conosciamo mai le tue password. Nei campi password e nei gestori di password non si registra nulla e non si invia nulla all'IA.",
+ r5:"Per ora la beta è aperta solo agli studenti Duke. Si attiva con un codice che mandiamo alla tua email Duke.",
+ r6:"Quello che scrivi non ci arriva mai. Non vendiamo dati. Niente pubblicità."},
+hi:{f1:"टाइपो? कोई बात नहीं।",who:"अपने Duke ईमेल से एक्टिवेट करें। हम आपके Duke ईमेल पर एक-बार का कोड भेजेंगे।",
+ r1:"आप जो टाइप करते हैं, वह आपके Mac पर प्रोसेस होता है और आपके Mac पर ही रहता है।",
+ r2t:"AI, डिफ़ॉल्ट रूप से चालू",r2:"आपके टाइप किए अक्षर आपके Mac से सीधे OpenAI को आपके अपने ChatGPT अकाउंट से जाते हैं। हमारे सर्वर से नहीं। सेटिंग्स में बंद कर सकते हैं।",
+ r3t:"उपयोग आँकड़े, डिफ़ॉल्ट रूप से चालू",r3:"हमें सिर्फ़ गिनती दिखती है, जैसे दिन में कितने अक्षर टाइप किए या SpaceFree का सुधार रखा या नहीं। आप क्या टाइप करते हैं और किस ऐप में, यह हमें कभी नहीं भेजा जाता।",
+ r4:"हमें आपका कोई पासवर्ड कभी पता नहीं चलता। पासवर्ड फ़ील्ड और पासवर्ड मैनेजर में कुछ रिकॉर्ड नहीं होता, AI को कुछ नहीं जाता।",
+ r5:"अभी बीटा सिर्फ़ Duke छात्रों के लिए है। एक्टिवेट करने के लिए कोड आपके Duke ईमेल पर भेजा जाता है।",
+ r6:"आप जो टाइप करते हैं, वह हमें कभी नहीं भेजा जाता। हम डेटा नहीं बेचते। कोई विज्ञापन नहीं।"}
+};
+Object.keys(T4).forEach(function(k){ for (var x in T4[k]) T[k][x] = T4[k][x]; });
+// 小键盘：App 自带的那只（/Applications/SpaceFree.app 里的 onboarding sprites），直接嵌在页面里，不会加载失败
+var KB={idle:"data:image/png;base64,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",blink:"data:image/png;base64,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",happy:"data:image/png;base64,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",jump:"data:image/png;base64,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",point:"data:image/png;base64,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",wave:"data:image/png;base64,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",wow:"data:image/png;base64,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"};
+document.querySelectorAll("img[data-kb]").forEach(function(im){ im.src = KB[im.getAttribute("data-kb")]; });
+
+// 8 个场景 = 8 种语言（Penny 12/08 确认：中英西法德日意印地）
+// 每段 [显示的字, 打的字母, 改没改]。改了的加粗；数字标红；其余黑白，和真实打字一样。
+var SC = [
+  {tab:"中 + EN", g:[["今天的","jintiande",1],[" meeting ","meeting",0],["改到明天","gaidaomingtian",1]]},
+  {tab:"ES + EN", g:[["Yo","yo",1],[" puedo, but ","puedo,but",0],["I","i",1],[" might be 10 min late","mightbe10minlate",0]]},
+  {tab:"中 → EN", g:[["明天的","mingtiande",1],[" Zoom","zoom",1],[" meeting ","meeting",0],["改到","gaidao",1],[" 3pm","3pm",0]], tr:[["Tomorrow's Zoom meeting moves to 3pm",1]]},
+  {tab:"FR + EN", g:[["On","on",1],[" se voit ","sevoit",0],["après","apres",1],[" le call","lecall",0]]},
+  {tab:"DE + EN", g:[["Das Meeting","dasmeeting",1],[" ist morgen um 10","istmorgenum10",0]]},
+  {tab:"日本語 + EN", g:[["明日の","ashitano",1],[" meeting ","meeting",0],["は3時から","hasanjikara",1]]},
+  {tab:"IT + EN", g:[["Ci","ci",1],[" vediamo dopo il lunch","vediamodopoillunch",0]]},
+  {tab:"हिन्दी + EN", g:[["आज की","aajki",1],[" meeting cancel ","meetingcancel",0],["है","hai",1]]}
+];
+SC.forEach(function(S){ S.s = S.g.map(function(x){return x[1];}).join(""); });
+var lang = document.documentElement.getAttribute("data-lang") || "en";
+function $(id){return document.getElementById(id);}
+function t(k){return (T[lang]||T.en)[k] || T.en[k];}
+
+// 像素小箭头（照 App 图标右上角那个）
+(function(){var A=["..XXXXX",".....XX","....X.X","...X..X","..X...X",".X.....","X......"],d="";A.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X")d+="M"+x*2+" "+y*2+"h2v2h-2z";});document.querySelectorAll("path.ar").forEach(function(p){p.setAttribute("d",d);});})();
+
+function applyLang(){
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
+  $("lang").value = lang;
+}
+$("lang").addEventListener("change", function(e){
+  lang = e.target.value; document.documentElement.setAttribute("data-lang", lang);
+  try{localStorage.setItem("sf-lang", lang);}catch(err){}
+  applyLang(); bubble(cur.bub); vbubble(vcur);
+});
+
+// ---------- 首屏演示：边打边出候选，打完回车上屏 ----------
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sc = 0, step = 0, cur = {bub:"b1"};
+var kb = $("kb");
+function face(n){ if(kb.src!==KB[n]) kb.src=KB[n]; }
+function bubble(k){cur.bub=k; $("bubble").textContent=t(k);}
+// 把一段字放进元素：数字标红，改过的加粗
+function put(el, text, bold, cls){
+  text.split(/(\d+)/).forEach(function(part, i){
+    if(!part) return;
+    var sp=document.createElement(bold?"b":"span");
+    if(i%2===1) sp.className="num"; else if(cls) sp.className=cls;
+    sp.textContent=part; el.appendChild(sp);
+  });
+}
+function showCand(g, n){   // n = 已经打了几个字母
+  var row=$("row"); row.innerHTML=""; var pos=0;
+  for(var i=0;i<g.length;i++){
+    var seg=g[i], src=seg[1]||"", end=pos+src.length;
+    if(n>=end) put(row, seg[0], !!seg[2]);
+    else { if(n>pos) put(row, src.slice(0,n-pos), false, "raw"); break; }
+    pos=end;
   }
-  document.getElementById('next').addEventListener('click', function(){ i=(i+1)%EX.length; show(i); });
-  show(0);
-})();
+  var k=document.createElement("span"); k.className="kbd"; k.id="retKey"; k.textContent="↵"; row.appendChild(k);
+}
+function plan(S){
+  var a=S.s.length, d=a+22, f=d;
+  if(S.tr) f=d+8+24;
+  var g=f+6, h=g+30; return {a:a,d:d,f:f,g:g,h:h};
+}
+function tick(){
+  var S=SC[sc], P=plan(S), cand=$("cand");
+  if(step===0){ $("doneTxt").textContent=""; }
+  if(step<P.a){
+    var n=step+1; $("typing").textContent=S.s.slice(0,n); showCand(S.g,n); cand.classList.add("on");
+    face(step%18<2?"blink":"idle"); bubble("b1");
+  }
+  else if(step<P.d){ showCand(S.g,999); face(step<P.a+8?"point":"wow"); bubble(step<P.a+8?"b2":"b3"); }
+  else if(S.tr && step<P.f){
+    if(step<P.d+8){ $("trKeyD").classList.add("down"); face("wave"); bubble("b5"); }
+    else { $("trKeyD").classList.remove("down"); var row=$("row"); row.innerHTML=""; put(row,S.tr[0][0],true); var k=document.createElement("span"); k.className="kbd"; k.id="retKey"; k.textContent="↵"; row.appendChild(k); face("wow"); bubble("b3"); }
+  }
+  else if(step<P.g){ var rk=$("retKey"); if(rk) rk.classList.add("down"); face("jump"); }
+  else if(step===P.g){
+    cand.classList.remove("on"); $("typing").textContent="";
+    var out=$("doneTxt"); out.innerHTML=""; put(out, S.tr ? S.tr[0][0] : S.g.map(function(x){return x[0];}).join("").replace(/\s+/g," ").trim(), false);
+    face("happy"); bubble("b4");
+  }
+  step++;
+  if(step>=P.h){ step=0; sc=(sc+1)%SC.length; renderTabs(); }
+}
+function renderTabs(){
+  var box=$("tabs"); if(!box.children.length){ SC.forEach(function(s,i){var b=document.createElement("button");b.className="tab";b.type="button";b.textContent=s.tab;b.addEventListener("click",function(){sc=i;step=0;renderTabs();});box.appendChild(b);}); }
+  Array.prototype.forEach.call(box.children,function(b,i){b.setAttribute("aria-pressed",i===sc?"true":"false");});
+  $("trKeyD").style.visibility = SC[sc].tr ? "visible" : "hidden";
+}
+function showStatic(){ var S=SC[0]; showCand(S.g,999); $("cand").classList.add("on"); $("typing").textContent=S.s; face("happy"); bubble("b3"); }
+
+// ---------- 三张卡 ----------
+var g2=0;
+function cards(){
+  var c=g2%64, fixed=c>=34;
+  $("ty").textContent=fixed?"jiao":"jioa"; $("ty").className=fixed?"ok":"bad"; $("tyOut").style.visibility=fixed?"visible":"hidden";
+  $("trTxt").textContent=c<30?"明天见，see you!":"See you tomorrow!"; $("trTxt").style.fontWeight=c<30?"500":"800";
+  $("trKey").classList.toggle("down",c>=27&&c<31);
+  g2++;
+}
+
+// ---------- 语音：按住说话 → 浮框里边说边出字（灰）→ 松手整理 → 干净的字放进输入框 ----------
+// 照 voice-input 原型：说的时候浮框实时显示，松手后整理好一次放进去；嗯啊去掉，并列的事排成 1. 2. 3.
+var VS = [
+  {tab:"EN", raw:["um","so","can","you","help","me","write","an","email","to","my","professor","uh","saying","I'll","be","late","tomorrow","because","of","a","doctor's","appointment","and","um","also","ask","if","the","slides","will","be","posted"],
+   out:"Can you help me write an email to my professor?\n1. I'll be late tomorrow because of a doctor's appointment.\n2. Ask if the slides will be posted."},
+  {tab:"中 + EN", raw:["嗯","那个","帮我把这个","deck","改一下","呃","第一页","标题","短一点","然后","第三页","加个","chart"],
+   out:"帮我改一下这个 deck：\n1. 第一页标题短一点。\n2. 第三页加一个 chart。"}
+];
+var FILL = {"um":1,"uh":1,"嗯":1,"呃":1,"那个":1};
+var vs = 0, vstep = 0, vcur = "vb1", vkb = $("vkb");
+function vface(n){ if(vkb.src!==KB[n]) vkb.src=KB[n]; }
+function vbubble(k){ vcur=k; $("vbubble").textContent=t(k); }
+function joinRaw(ws){ var o=""; ws.forEach(function(w,i){ var asc=/^[\x00-\x7F]+$/.test(w), prev=i?ws[i-1]:"", pasc=/^[\x00-\x7F]+$/.test(prev); o+=(i&&(asc||pasc))?" "+w:w; }); return o; }
+var wave = $("vwave"), wbars=[]; for(var i=0;i<14;i++){ var b=document.createElement("i"); wave.appendChild(b); wbars.push(b); }
+function vplan(V){ var a=6, b=a+V.raw.length*3, c=b+16, d=c+60; return {a:a,b:b,c:c,d:d}; }
+function vtick(){
+  var V=VS[vs], P=vplan(V), hud=$("hud"), key=$("optkey");
+  if(vstep===0){ $("vOut").textContent=""; $("htext").innerHTML=""; hud.classList.remove("on"); key.classList.remove("down"); vface("idle"); vbubble("vb1"); }
+  if(vstep>=P.a && vstep<P.b){
+    key.classList.add("down"); hud.classList.add("on"); vface(vstep%20<2?"blink":"wow"); vbubble("vb2"); $("hlab").textContent="";
+    var n=Math.floor((vstep-P.a)/3)+1, box=$("htext"); box.innerHTML="";
+    var shown=V.raw.slice(Math.max(0,n-14),n);
+    shown.forEach(function(w,i){ var sp=document.createElement("span"); sp.className=FILL[w]?"fill":(i===shown.length-1?"now":"heard"); sp.textContent=(i&&(/^[\x00-\x7F]+$/.test(w)||/^[\x00-\x7F]+$/.test(shown[i-1]))?" ":"")+w; box.appendChild(sp); });
+    wbars.forEach(function(b,i){ b.style.height=(3+Math.round(Math.abs(Math.sin(vstep*.7+i*1.1))*16*(.35+.65*Math.abs(Math.sin(i*1.9+vstep*.13)))))+"px"; });
+  }
+  else if(vstep>=P.b && vstep<P.c){
+    key.classList.remove("down"); vface("point"); vbubble("vb3"); $("hlab").textContent=t("vb3");
+    wbars.forEach(function(b){ b.style.height="3px"; });
+  }
+  else if(vstep===P.c){ hud.classList.remove("on"); $("vOut").textContent=V.out; vface("happy"); vbubble("vb4"); }
+  vstep++;
+  if(vstep>=P.d){ vstep=0; vs=(vs+1)%VS.length; vtabs(); }
+}
+function vtabs(){
+  var box=$("vtabs"); if(!box.children.length){ VS.forEach(function(v,i){ var b=document.createElement("button"); b.className="tab"; b.type="button"; b.textContent=v.tab; b.addEventListener("click",function(){ vs=i; vstep=0; vtabs(); }); box.appendChild(b); }); }
+  Array.prototype.forEach.call(box.children,function(b,i){ b.setAttribute("aria-pressed", i===vs?"true":"false"); });
+}
+
+// ---------- 一路跟着的按钮：滑过首屏按钮后出现，到页底那块时收起 ----------
+var follow=$("follow"), heroCta=document.querySelector(".hero .ctas"), endSec=$("get");
+function onScroll(){
+  var a=heroCta.getBoundingClientRect().bottom<0, b=endSec.getBoundingClientRect().top<innerHeight*0.6;
+  follow.classList.toggle("on", a&&!b);
+}
+addEventListener("scroll",onScroll,{passive:true});
+
+applyLang(); renderTabs(); vtabs(); onScroll();
+if(reduce){ showStatic(); cards(); $("vOut").textContent=VS[0].out; vface("happy"); vbubble("vb4"); }
+else { tick(); setInterval(tick,70); vtick(); setInterval(vtick,70); cards(); setInterval(cards,120); }
 </script>
-<!-- Cloudflare Web Analytics: site visits only; no input-method content. -->
+<!-- 和现站一样的 Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"dbedb9f9c4ab4bc1ad25a6f657dfae9c"}'></script>
 </body>
 </html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-download="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download SpaceFree for Mac</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../config.js"></script>
+<script>
+// 同首页：语言 ?lang= > 上次选的 > 英文；下载开没开看 config.js；?download= 只用来预览
+(function () {
+  var L = ["en", "zh", "es", "fr", "de", "ja", "it", "hi"], l = "en", q = null, root = document.documentElement;
+  try { q = new URLSearchParams(location.search); } catch (e) {}
+  try { var s = localStorage.getItem("sf-lang"); if (L.indexOf(s) > -1) l = s; } catch (e) {}
+  if (q && L.indexOf(q.get("lang")) > -1) l = q.get("lang");
+  root.setAttribute("data-lang", l);
+  var c = window.SF_CONFIG || {}; root.setAttribute("data-download", c.installerUrl ? "open" : "soon");
+  if (q && (q.get("download") === "open" || q.get("download") === "soon")) root.setAttribute("data-download", q.get("download"));
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.dl{padding:56px 0 40px;text-align:center}
+.dl img.px{width:198px;height:96px;margin:0 auto 18px}
+.dl h1{font-size:clamp(34px,4.6vw,56px)}
+.dl .again{font-size:14px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.step{background:var(--card);border:2px solid var(--line);padding:22px}
+.step .n{font:12px var(--px);color:var(--accent)}
+.step h3{font-size:20px;margin:8px 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step.key{border-color:var(--ink);box-shadow:5px 5px 0 var(--accent)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 90px}
+.info>div{background:var(--tile);padding:22px}
+.info h3{font-size:17px;margin:0 0 6px}
+.info p{margin:0;color:var(--mute);font-size:15px}
+@media (max-width:860px){.steps,.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/icon-128.png" alt="">SpaceFree</a>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option>
+      <option value="de">Deutsch</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dl">
+    <img class="px" id="kb" alt="SpaceFree keyboard mascot">
+    <!-- 已开放 -->
+    <div data-when="open">
+      <h1 id="dlH" data-i="hOpen"></h1>
+      <p class="sub" data-i="subOpen"></p>
+      <div class="ctas"><a class="btn primary" id="dlBtn" href="#" download><span data-i="btn"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a></div>
+      <div class="req" id="ver"></div>
+    </div>
+    <!-- 还没开放 -->
+    <div data-when="soon">
+      <h1 data-i="hSoon"></h1>
+      <p class="sub" data-i="subSoon"></p>
+      <div class="ctas"><a class="btn primary" href="../signup/"><span data-i="signup"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="steps">
+    <div class="step"><div class="n">STEP 1</div><h3 data-i="s1t"></h3><p data-i="s1"></p></div>
+    <div class="step key"><div class="n">STEP 2</div><h3 data-i="s2t"></h3><p data-i="s2"></p></div>
+    <div class="step"><div class="n">STEP 3</div><h3 data-i="s3t"></h3><p data-i="s3"></p></div>
+  </div>
+  <div class="info">
+    <div><h3 data-i="whyT"></h3><p data-i="why"></p></div>
+    <div><h3 data-i="reqT"></h3><p data-i="req"></p></div>
+    <div><h3 data-i="privT"></h3><p><span data-i="priv"></span> <a href="../#privacy" data-i="privA"></a> · <a href="../privacy.html" data-i="privB"></a></p></div>
+    <div><h3 data-i="helpT"></h3><p><span data-i="help"></span> <a href="../support.html" data-i="helpA"></a></p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>O+AI LLC · Durham, North Carolina</span><span class="sp"></span><a href="../privacy.html" data-i="privB"></a><a href="../support.html" data-i="helpA"></a><span class="duke" data-i="duke"></span></div>
+</footer>
+
+<script>
+var T = {
+en:{hOpen:"Download SpaceFree for Mac",hGo:"Your download has started.",subOpen:"Free beta. Anyone can download. Activate with your Duke email.",btn:"Download for Mac",again:"Didn't start? Click the button again.",hSoon:"Downloads open very soon.",subSoon:"Sign up with your Duke email and we'll write the moment it opens.",signup:"Sign up",s1t:"Install",s1:"Open the file you downloaded and follow the installer.",s2t:"Activate with your Duke email",s2:"Open SpaceFree and enter your Duke email. We email you a one-time code. Enter it and you're in.",s3t:"Type",s3:"Follow the short setup in the app, then type in any app, in every language.",whyT:"Why a code?",why:"The beta is for Duke students for now. The code proves the email is really yours. It takes a minute.",reqT:"What you need",req:"A Mac with Apple silicon (M1 or later) and macOS 13 or later. Intel Macs aren't supported yet.",privT:"Your privacy",priv:"Typing is processed on your Mac. AI and usage stats stay off until you turn them on.",privA:"What goes where",privB:"Privacy notice",helpT:"Stuck?",help:"Activation or install not working?",helpA:"Support",duke:"SpaceFree is an independent product, not affiliated with or endorsed by Duke University."},
+zh:{hOpen:"下载 SpaceFree Mac 版",hGo:"已经开始下载了。",subOpen:"免费内测，谁都能下载，用杜克邮箱激活。",btn:"下载 Mac 版",again:"没开始？再点一次按钮。",hSoon:"马上开放下载。",subSoon:"先用杜克邮箱登记，开放时第一时间通知你。",signup:"登记",s1t:"安装",s1:"打开下载好的文件，跟着安装程序走。",s2t:"用杜克邮箱激活",s2:"打开 SpaceFree，填杜克邮箱。我们给你发一个一次性验证码，填进去就能用。",s3t:"开始打字",s3:"跟着 App 里的简短设置走一遍，然后在任何 App 里，用所有语言打字。",whyT:"为什么要验证码？",why:"内测现在只给杜克学生。验证码证明这个邮箱真是你的，一分钟就好。",reqT:"需要什么",req:"Apple 芯片（M1 及以后）的 Mac，macOS 13 及以上。暂不支持 Intel 芯片。",privT:"你的隐私",priv:"打字在你的 Mac 上处理。AI 和使用统计，你不打开就不会开。",privA:"什么去哪儿",privB:"隐私说明",helpT:"卡住了？",help:"激活或安装不成功？",helpA:"帮助",duke:"SpaceFree 是独立产品，与杜克大学没有隶属关系，也未获其背书。"},
+es:{hOpen:"Descarga SpaceFree para Mac",hGo:"Tu descarga ha empezado.",subOpen:"Beta gratis. Cualquiera puede descargarlo. Actívalo con tu correo de Duke.",btn:"Descargar para Mac",again:"¿No empezó? Vuelve a pulsar el botón.",hSoon:"Las descargas abren muy pronto.",subSoon:"Regístrate con tu correo de Duke y te escribimos en cuanto abra.",signup:"Registrarse",s1t:"Instala",s1:"Abre el archivo descargado y sigue el instalador.",s2t:"Actívalo con tu correo de Duke",s2:"Abre SpaceFree y escribe tu correo de Duke. Te enviamos un código de un solo uso. Introdúcelo y listo.",s3t:"Escribe",s3:"Sigue la breve configuración de la app y escribe en cualquier app, en todos tus idiomas.",whyT:"¿Por qué un código?",why:"Por ahora la beta es para estudiantes de Duke. El código demuestra que el correo es tuyo. Tarda un minuto.",reqT:"Qué necesitas",req:"Un Mac con Apple silicon (M1 o posterior) y macOS 13 o posterior. Aún no hay soporte para Mac con Intel.",privT:"Tu privacidad",priv:"Lo que escribes se procesa en tu Mac. La IA y las estadísticas están apagadas hasta que las actives.",privA:"Qué va adónde",privB:"Aviso de privacidad",helpT:"¿Atascado?",help:"¿No funciona la activación o la instalación?",helpA:"Ayuda",duke:"SpaceFree es un producto independiente, sin afiliación ni respaldo de la Universidad de Duke."},
+fr:{hOpen:"Télécharger SpaceFree pour Mac",hGo:"Le téléchargement a commencé.",subOpen:"Bêta gratuite. Tout le monde peut télécharger. Activez avec votre e-mail Duke.",btn:"Télécharger pour Mac",again:"Rien ne se passe ? Cliquez à nouveau.",hSoon:"Les téléchargements ouvrent très bientôt.",subSoon:"Inscrivez-vous avec votre e-mail Duke, on vous écrit dès l'ouverture.",signup:"S'inscrire",s1t:"Installer",s1:"Ouvrez le fichier téléchargé et suivez l'installateur.",s2t:"Activer avec votre e-mail Duke",s2:"Ouvrez SpaceFree et saisissez votre e-mail Duke. On vous envoie un code à usage unique. Saisissez-le, c'est prêt.",s3t:"Tapez",s3:"Suivez la courte configuration de l'app, puis tapez dans n'importe quelle app, dans toutes vos langues.",whyT:"Pourquoi un code ?",why:"Pour l'instant, la bêta est réservée aux étudiants de Duke. Le code prouve que l'e-mail est bien à vous. Une minute suffit.",reqT:"Ce qu'il faut",req:"Un Mac avec puce Apple (M1 ou plus récent) et macOS 13 ou plus. Les Mac Intel ne sont pas encore pris en charge.",privT:"Votre vie privée",priv:"La saisie est traitée sur votre Mac. L'IA et les statistiques restent coupées tant que vous ne les activez pas.",privA:"Ce qui va où",privB:"Confidentialité",helpT:"Bloqué ?",help:"L'activation ou l'installation ne marche pas ?",helpA:"Aide",duke:"SpaceFree est un produit indépendant, sans lien avec l'Université Duke ni soutien de sa part."},
+de:{hOpen:"SpaceFree für Mac laden",hGo:"Dein Download hat begonnen.",subOpen:"Kostenlose Beta. Laden kann jeder. Aktivieren mit deiner Duke-E-Mail.",btn:"Für Mac laden",again:"Nichts passiert? Klick den Button noch mal.",hSoon:"Downloads starten sehr bald.",subSoon:"Melde dich mit deiner Duke-E-Mail an, wir schreiben dir sofort, wenn es losgeht.",signup:"Anmelden",s1t:"Installieren",s1:"Öffne die geladene Datei und folge dem Installer.",s2t:"Mit Duke-E-Mail aktivieren",s2:"Öffne SpaceFree und gib deine Duke-E-Mail ein. Wir schicken dir einen Einmalcode. Eingeben, fertig.",s3t:"Tippen",s3:"Folge der kurzen Einrichtung in der App und tippe dann in jeder App, in allen Sprachen.",whyT:"Warum ein Code?",why:"Die Beta ist vorerst für Duke-Studierende. Der Code zeigt, dass die E-Mail wirklich dir gehört. Dauert eine Minute.",reqT:"Was du brauchst",req:"Einen Mac mit Apple Silicon (M1 oder neuer) und macOS 13 oder neuer. Intel-Macs werden noch nicht unterstützt.",privT:"Deine Privatsphäre",priv:"Getipptes wird auf deinem Mac verarbeitet. KI und Nutzungsstatistik bleiben aus, bis du sie einschaltest.",privA:"Was wohin geht",privB:"Datenschutz",helpT:"Hängst du fest?",help:"Aktivierung oder Installation klappt nicht?",helpA:"Hilfe",duke:"SpaceFree ist ein unabhängiges Produkt, nicht mit der Duke University verbunden oder von ihr unterstützt."},
+ja:{hOpen:"SpaceFree Mac 版をダウンロード",hGo:"ダウンロードが始まりました。",subOpen:"無料ベータ。誰でもダウンロードできます。Duke のメールで有効化します。",btn:"Mac 版をダウンロード",again:"始まらない場合は、もう一度ボタンを押してください。",hSoon:"まもなくダウンロード開始。",subSoon:"Duke のメールで登録すると、公開と同時にお知らせします。",signup:"登録",s1t:"インストール",s1:"ダウンロードしたファイルを開き、インストーラーに従います。",s2t:"Duke のメールで有効化",s2:"SpaceFree を開いて Duke のメールを入力。ワンタイムコードが届くので、入力すれば使えます。",s3t:"打つ",s3:"アプリ内の短い設定を済ませたら、どのアプリでも、すべての言語で打てます。",whyT:"なぜコードが必要？",why:"今のベータは Duke 学生向けです。コードでメールが本人のものか確認します。1 分で終わります。",reqT:"必要なもの",req:"Apple シリコン（M1 以降）の Mac と macOS 13 以降。Intel Mac はまだ対応していません。",privT:"プライバシー",priv:"入力は Mac の上で処理されます。AI と利用統計は、オンにするまでオフのままです。",privA:"何がどこへ行くか",privB:"プライバシー通知",helpT:"困ったら",help:"有効化やインストールがうまくいかない？",helpA:"サポート",duke:"SpaceFree は独立した製品で、Duke 大学とは関係がなく、その推薦も受けていません。"},
+it:{hOpen:"Scarica SpaceFree per Mac",hGo:"Il download è partito.",subOpen:"Beta gratuita. Chiunque può scaricarlo. Attivalo con la tua email Duke.",btn:"Scarica per Mac",again:"Non è partito? Clicca di nuovo il pulsante.",hSoon:"I download aprono a brevissimo.",subSoon:"Iscriviti con la tua email Duke e ti scriviamo appena apre.",signup:"Iscriviti",s1t:"Installa",s1:"Apri il file scaricato e segui il programma di installazione.",s2t:"Attiva con la tua email Duke",s2:"Apri SpaceFree e inserisci la tua email Duke. Ti mandiamo un codice monouso. Inseriscilo e ci sei.",s3t:"Scrivi",s3:"Segui la breve configurazione nell'app, poi scrivi in qualsiasi app, in tutte le tue lingue.",whyT:"Perché un codice?",why:"Per ora la beta è per gli studenti Duke. Il codice dimostra che l'email è davvero tua. Ci vuole un minuto.",reqT:"Cosa serve",req:"Un Mac con Apple silicon (M1 o successivo) e macOS 13 o successivo. I Mac Intel non sono ancora supportati.",privT:"La tua privacy",priv:"Quello che scrivi viene elaborato sul tuo Mac. IA e statistiche restano spente finché non le accendi.",privA:"Cosa va dove",privB:"Informativa privacy",helpT:"Bloccato?",help:"Attivazione o installazione non funzionano?",helpA:"Assistenza",duke:"SpaceFree è un prodotto indipendente, non affiliato né approvato dalla Duke University."},
+hi:{hOpen:"Mac के लिए SpaceFree डाउनलोड करें",hGo:"आपका डाउनलोड शुरू हो गया है।",subOpen:"मुफ़्त बीटा। कोई भी डाउनलोड कर सकता है। Duke ईमेल से एक्टिवेट करें।",btn:"Mac के लिए डाउनलोड करें",again:"शुरू नहीं हुआ? बटन फिर से दबाएँ।",hSoon:"डाउनलोड बहुत जल्द खुलेंगे।",subSoon:"अपने Duke ईमेल से साइन अप करें, खुलते ही हम आपको लिखेंगे।",signup:"साइन अप",s1t:"इंस्टॉल करें",s1:"डाउनलोड की गई फ़ाइल खोलें और इंस्टॉलर के निर्देश मानें।",s2t:"Duke ईमेल से एक्टिवेट करें",s2:"SpaceFree खोलें और अपना Duke ईमेल डालें। हम एक-बार का कोड भेजेंगे। उसे डालें, बस।",s3t:"टाइप करें",s3:"ऐप में छोटा सेटअप पूरा करें, फिर किसी भी ऐप में, हर भाषा में टाइप करें।",whyT:"कोड क्यों?",why:"अभी बीटा Duke छात्रों के लिए है। कोड से पता चलता है कि ईमेल सच में आपका है। एक मिनट लगता है।",reqT:"क्या चाहिए",req:"Apple silicon (M1 या नया) वाला Mac और macOS 13 या नया। Intel Mac अभी समर्थित नहीं हैं।",privT:"आपकी गोपनीयता",priv:"टाइपिंग आपके Mac पर प्रोसेस होती है। AI और उपयोग आँकड़े तब तक बंद रहते हैं जब तक आप चालू न करें।",privA:"क्या कहाँ जाता है",privB:"गोपनीयता सूचना",helpT:"अटक गए?",help:"एक्टिवेशन या इंस्टॉल नहीं हो रहा?",helpA:"सहायता",duke:"SpaceFree एक स्वतंत्र उत्पाद है, Duke University से संबद्ध या समर्थित नहीं।"}
+};
+// 12/19：不说「谁都能下载」；AI 和使用统计默认开
+var D4={en:{subOpen:"Free beta for Duke students. Activate with your Duke email.",priv:"Typing is processed on your Mac. What you type is never sent to us."},
+zh:{subOpen:"免费内测，目前只开放给杜克学生，用杜克邮箱激活。",priv:"打字在你的 Mac 上处理。你打的内容不会发给我们。"},
+es:{subOpen:"Beta gratis para estudiantes de Duke. Actívala con tu correo de Duke.",priv:"Lo que escribes se procesa en tu Mac. Nunca nos llega."},
+fr:{subOpen:"Bêta gratuite pour les étudiants de Duke. Activez avec votre e-mail Duke.",priv:"La saisie est traitée sur votre Mac. Ce que vous tapez ne nous est jamais envoyé."},
+de:{subOpen:"Kostenlose Beta für Duke-Studierende. Aktiviere mit deiner Duke-E-Mail.",priv:"Getipptes wird auf deinem Mac verarbeitet und nie an uns gesendet."},
+ja:{subOpen:"Duke の学生向け無料ベータ。Duke のメールで有効化します。",priv:"入力は Mac の上で処理されます。入力した内容は私たちに送られません。"},
+it:{subOpen:"Beta gratuita per gli studenti Duke. Attivala con la tua email Duke.",priv:"Quello che scrivi viene elaborato sul tuo Mac e non ci arriva mai."},
+hi:{subOpen:"Duke छात्रों के लिए मुफ़्त बीटा। अपने Duke ईमेल से एक्टिवेट करें।",priv:"टाइपिंग आपके Mac पर प्रोसेस होती है। आप जो टाइप करते हैं, वह हमें नहीं भेजा जाता।"}};
+Object.keys(D4).forEach(function(k){ for (var x in D4[k]) T[k][x] = D4[k][x]; });
+var lang = document.documentElement.getAttribute("data-lang") || "en";
+var C = window.SF_CONFIG || {};
+var go = false; try { go = new URLSearchParams(location.search).get("go") === "1"; } catch (e) {}
+function $(id){return document.getElementById(id);}
+function t(k){return (T[lang]||T.en)[k] || T.en[k];}
+(function(){var A=["..XXXXX",".....XX","....X.X","...X..X","..X...X",".X.....","X......"],d="";A.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X")d+="M"+x*2+" "+y*2+"h2v2h-2z";});document.querySelectorAll("path.ar").forEach(function(p){p.setAttribute("d",d);});})();
+function apply(){
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
+  if (go && C.installerUrl) { $("dlH").textContent = t("hGo"); $("ver").textContent = t("again"); }
+  else $("ver").textContent = C.version ? "SpaceFree " + C.version + " · macOS 13+ · Apple silicon" : "macOS 13+ · Apple silicon";
+  $("lang").value = lang;
+}
+$("lang").addEventListener("change", function(e){ lang = e.target.value; try{localStorage.setItem("sf-lang", lang);}catch(err){} apply(); });
+$("dlBtn").href = C.installerUrl || "#";
+apply();
+// 从首页点「下载」过来（?go=1）：自动开始下载，页面留着教怎么激活
+if (go && C.installerUrl) setTimeout(function(){ location.href = C.installerUrl; }, 400);
+</script>
+<script>
+// App 自带的小键盘（happy），嵌在页面里
+document.getElementById("kb").src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAACACAYAAAD3Yvf+AAAGUUlEQVR4AezcQW7bRhQGYNqrHqGbuDvfpAW6y0GaC/Qa7Q16gex6gix6gSwMFGjkTY5gdON64kqUKGYYkBT4k/qCjE1xwuGb70k/DDDJbePXVQs8//rjc21cNY7NNwLCm4AAga8KCIiv0pggQEBAeA8QCBVIKEtAJHRBDQRCBQREaGOURSBBQEAkdEENBEIFBERoY5S1rIC7vwoIiFcHXwkQ6BEQED0oThEg8CogIF4dfCVAoEdAQPSgOLWsgLvnCAiInF6ohECcgICIa4mCCOQICIicXqiEQJyAgIhrybIFuTuBYwEBcazhmACBEwEBccLhBQECxwIC4ljDMQECJwIC4oRj2RfuTiBNQECkdUQ9BIIEBERQM5RCIE1AQKR1RD0EggQExP/N8I0AgXOB1QfEmzc/PBvjDe7+eGhqg+1422+xO/9IZp1ZfUBkcaqGwLYEBMS2+mk3BGYViAiIWXdkMQIEZhMQELNRWojA9gQExPZ6akcEZhMQELNRWojA9gRut7clOyJAYC6B+J8ghp4lPzw8NLWx2/3TrHnU9mau3vs1+Ay9v+f6oI9dJz4gxm7MdQQITBcQENMNrUDgMgIBqwqIgCYogUCqgIBI7Yy6CAQICIiAJiiBQKqAgEjtjLqWFXD3LwIC4guDLwQI9AksHhBDz4GHnmX3ber43NPTv82ax/FeHG9PYOj9PfT5uLTI4gFx6Q1anwCB8QICYrydKy8lYN0YAQER0wqFEMgTEBB5PVERgRgBARHTCoUQyBMQEHk9WbYidydwJCAgjjAcEiBwKiAgTj1mf3V/f99MGbMXtLIFp9iVa1e23bhyBURcSxREIEdAQOT0omnUQiBMQECENUQ5BJIEBERSN9RCIExAQIQ1RDkEkgQExL4bvhMgcCYgIM5InCBAYC8gIPYSI7+XZ+21MfTv/Yfma2uXuZFlx1xW9lAbQz5D87W1y1wMRGghAiK0McoikCCQERAJEmogQOBMQECckThBgMBeQEDsJXwnQOBMQECckThBgMBe4LbZH/lOgACBjoCfIDogXhIg0ApcPCB2u8/PtdGWknn03W+/NLWxe/dTUxtTdzX0nH9o/fKsvzaGrh+ar61d5oaun7q/ofVrvSlztd6WuaH1l56vfbbK3NT6Lh4QUwt0PYHrFVh+5wJi+R6ogECsgICIbY3CCCwvICCW74EKCMQKCIjY1ihsWQF3LwICoigYBAj0CgiIXhYnCRAoApMDojxrrY27u+9vaqMUkTye3v3eTBnJeyu1lb+rMGWUNZLHlN6Va5P3VmqrfbbKXO2zWebKGrUxOSBqi5sjME7AVSkCAiKlE+ogECggIAKboiQCKQICIqUT6iAQKCAgApuybEnuTqAVEBCthSMCBDoCAqID4iUBAq3A5IAoz1pro73VuKOPH/9ujPEG79//2Sw59G5874rduE9Ne1Xts1nm2j/ZfzQ5IPqXdXacgKsIZAkIiKx+qIZAlICAiGqHYghkCQiIrH6ohkCUgIA4tMMBAQJdAQHRFfGaAIGDgIA4UDggQKArsHhAPD5+uqmNt29/bmqjuyGvCaxJoPbeLnO1z0aZu/ReFw+I1w36SoBAooCASOyKmgiECAiIkEYog0CigIBI7IqaCIQI3DZNSCXKIEAgTsBPEHEtURCBHAEBkdMLlRCIE4gPiPKstzbKs2Kj/ndF+OT61N7bj4+fbpZOjPiAWBrI/Qlcs4CAuObu2zuBAQEBMQBkmsA1CwiIa+6+vdcEzL0ICIgXBL8JEOgXEBD9Ls4SIPAiICBeEPwmQKBfYPUBMfQceen5Dx/+ampj6fpC71/9P0KOa67ZlrnjP5t43P+xzDm7+oDIoVQJge0JCIjt9dSOCMwmICBmo7QQge0JCIjt9XTqjlxP4CAgIA4UDggQ6AoIiK6I1wQIHAQExIHCAQECXQEB0RVZ9rW7E4gSEBBR7VAMgSwBAZHVD9UQiBIQEFHtUAyBLAEB0fbDEQECHQEB0QHxkgCBVkBAtBaOCBDoCAiIDoiXBAi0AikB0Va0sqPd7vNzbaxsO5srt9abMre5Dc+8IQExM6jlCGxJQEBsqZv2QmBmAQExM6jlCGxJoATElvZjLwQIzCggIGbEtBSBrQkIiK111H4IzCggIGbEtBSBuQWWXu8/AAAA///PAp06AAAABklEQVQDAHaCHvftHwOgAAAAAElFTkSuQmCC";
+</script>
+<!-- 和现站一样的 Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"dbedb9f9c4ab4bc1ad25a6f657dfae9c"}'></script>
+</body>
+</html>
