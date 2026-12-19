@@ -1,264 +1,149 @@
 <!doctype html>
-<!-- data-download: "soon" until the Mac download is live, then "open" (flip it here and in /index.html together). -->
-<html lang="en" data-lang="en" data-download="soon">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SpaceFree public beta for Duke students · 杜克大学学生公测</title>
-<meta name="description" content="SpaceFree, the AI-native input method for Mac. Public beta for Duke students: register your Duke email to hear from us. SpaceFree，AI 原生输入法（Mac）。面向杜克大学学生的公测，登记杜克邮箱接收通知。">
-<meta property="og:title" content="SpaceFree · Public beta for Duke students · 杜克大学学生公测">
-<meta property="og:description" content="The AI-native input method for Mac. Register your Duke email. AI 原生输入法（Mac），登记杜克邮箱。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://spacefreeime.com/signup/">
-<link rel="canonical" href="https://spacefreeime.com/signup/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230f1720'/%3E%3Crect x='14' y='40' width='36' height='6' rx='3' fill='%23e8b04b'/%3E%3Ctext x='32' y='34' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3f5f7'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your SpaceFree activation code</title>
+<meta name="description" content="SpaceFree is open to download. For now it's only for Duke students: get your activation code with your Duke email.">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../config.js"></script>
 <script>
-  // Before first paint. Language: ?lang= > saved choice (sf-lang, shared with the home page) > browser language.
-  // ?download=soon|open previews the other state without changing the published attribute.
-  (function () {
-    var root = document.documentElement, l = "en", q = null;
-    try { q = new URLSearchParams(location.search); } catch (e) {}
-    try {
-      var s = localStorage.getItem("sf-lang");
-      if (s === "zh" || s === "en") l = s; else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) l = "zh";
-    } catch (e) { if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) l = "zh"; }
-    if (q && (q.get("lang") === "zh" || q.get("lang") === "en")) l = q.get("lang");
-    root.setAttribute("data-lang", l); root.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
-    if (q && (q.get("download") === "soon" || q.get("download") === "open")) root.setAttribute("data-download", q.get("download"));
-  })();
+// 同首页：语言 ?lang= > 上次选的 > 英文
+(function () {
+  var L = ["en", "zh", "es", "fr", "de", "ja", "it", "hi"], l = "en", q = null;
+  try { q = new URLSearchParams(location.search); } catch (e) {}
+  try { var s = localStorage.getItem("sf-lang"); if (L.indexOf(s) > -1) l = s; } catch (e) {}
+  if (q && L.indexOf(q.get("lang")) > -1) l = q.get("lang");
+  document.documentElement.setAttribute("data-lang", l);
+})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 <style>
-/* Same tokens as the home page. Mobile first. */
-:root{
-  --paper:#f3f5f7; --card:#ffffff; --ink:#0f1720; --ink-2:#3b4754; --ink-3:#6b7783; --line:#d6dde4; --line-2:#e6ebf0;
-  --accent:#1f5fbf; --accent-ink:#ffffff; --accent-soft:#e3ecfa; --caret:#e8b04b; --ok:#1c7c54; --bad:#b42318;
-  --key:#eef1f4; --shadow:0 18px 50px rgba(15,23,32,.12);
-  --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
-  --zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0f1418; --card:#161c22; --ink:#e8ecf0; --ink-2:#b7c0c9; --ink-3:#8593a0; --line:#2a333c; --line-2:#222a32;
-    --accent:#5b93ea; --accent-ink:#0b1220; --accent-soft:#1a2740; --caret:#f0bc57; --ok:#4fbf8a; --bad:#ff8a7a;
-    --key:#1b232b; --shadow:0 18px 50px rgba(0,0,0,.45); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0f1418; --card:#161c22; --ink:#e8ecf0; --ink-2:#b7c0c9; --ink-3:#8593a0; --line:#2a333c; --line-2:#222a32;
-  --accent:#5b93ea; --accent-ink:#0b1220; --accent-soft:#1a2740; --caret:#f0bc57; --ok:#4fbf8a; --bad:#ff8a7a;
-  --key:#1b232b; --shadow:0 18px 50px rgba(0,0,0,.45); color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[data-lang="zh"] body{font-family:var(--zh),var(--sans)}
-h1,h2,p,ul{margin:0}
-h1,h2{line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
-a{color:inherit}
-html:not([data-lang="zh"]) [lang="zh"]{display:none !important}
-html[data-lang="zh"] [lang="en"]{display:none !important}
-/* The one switch: <html data-download="soon|open"> shows the matching [data-when] blocks. */
-html:not([data-download="open"]) [data-when="open"],html[data-download="open"] [data-when="soon"]{display:none !important}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px;min-width:0}
-@media (min-width:700px){.wrap{padding:0 24px}}
-.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-html[data-lang="zh"] .eyebrow{letter-spacing:.2em}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line-2)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:28px;height:28px}
-.langbtn{border:1px solid var(--line);background:var(--card);color:var(--ink-3);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:36px}
-.langbtn span{padding:0 4px}
-html[data-lang="zh"] .langbtn .zh-on,html:not([data-lang="zh"]) .langbtn .en-on{color:var(--ink)}
-.btn:focus-visible,.langbtn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--caret);outline-offset:3px}
-
-/* hero + form */
-.hero{padding:32px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media (min-width:880px){.hero{padding:72px 0 64px}.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}}
-.hero h1{font-size:clamp(2rem,6.6vw,3.3rem);font-weight:700;margin-top:12px}
-.hero h1 .hl{color:var(--accent);white-space:nowrap}
-.lead{font-size:1.15rem;color:var(--ink-2);margin-top:16px;max-width:34rem}
-.lead b{color:var(--ink)}
-.facts{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;max-width:34rem}
-.facts li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:.98rem}
-.facts svg{flex:0 0 20px;width:20px;height:20px;margin-top:2px;color:var(--ok)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-@media (min-width:700px){.card{padding:28px}}
-.card h2{font-size:1.35rem;font-weight:700}
-.card .sub{color:var(--ink-2);font-size:.95rem;margin-top:6px}
-.field{margin-top:18px}
-label.lab{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
-.opt{font-weight:400;color:var(--ink-3)}
-input[type=email],input[type=text]{display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:1.05rem}
-input[type=email]::placeholder{color:var(--ink-3)}
-input[aria-invalid="true"]{border-color:var(--bad)}
-.hint{margin-top:6px;font-size:.85rem;color:var(--ink-3)}
-.check{display:flex;gap:12px;align-items:flex-start;margin-top:20px;cursor:pointer;font-size:.98rem;color:var(--ink-2)}
-.check input{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
-.check input[aria-invalid="true"]{outline:2px solid var(--bad);outline-offset:2px}
-.error{margin-top:8px;font-size:.9rem;color:var(--bad);font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-size:1.08rem;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn svg{width:20px;height:20px}
-.btn:hover{filter:brightness(1.06)}
-.btn[disabled]{opacity:.65;cursor:progress}
-form .btn{width:100%;margin-top:22px}
-.get{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.get .req{font-size:.88rem;color:var(--ink-3)}
-.done{text-align:left;outline:none}
-.done svg{width:44px;height:44px;color:var(--ok)}
-.done h2{margin-top:10px}
-.done p{margin-top:8px;color:var(--ink-2)}
-.done a{color:var(--accent);font-weight:600}
-.privacy{margin-top:16px;font-size:.88rem;color:var(--ink-3);line-height:1.6}
-.privacy a{color:var(--ink-2)}
-noscript p{margin-top:12px;color:var(--bad);font-size:.95rem}
-
-footer{border-top:1px solid var(--line-2);padding:24px 0 40px;color:var(--ink-3);font-size:.85rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
-footer nav{display:flex;flex-wrap:wrap;gap:16px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-footer .indep{flex-basis:100%}
+.su{padding:56px 0 90px;text-align:center}
+.su img.px{width:198px;height:96px;margin:0 auto 18px}
+.su h1{font-size:clamp(34px,4.6vw,56px)}
+.su .kick{text-align:center;margin-bottom:10px}
+.card.form{max-width:520px;margin:30px auto 0;text-align:left;background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--accent);padding:26px}
+.form label.f{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.form label.f small{font-weight:400;color:var(--faint)}
+.form input[type=email],.form input[type=text]{width:100%;box-sizing:border-box;font:16px inherit;font-family:inherit;padding:12px 14px;border:2px solid var(--btnline);background:#FFFEFB;color:var(--ink);margin-bottom:18px}
+.form input:focus{outline:none;border-color:var(--accent)}
+.form input[aria-invalid=true]{border-color:var(--alert)}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:2px 0 20px;cursor:pointer}
+.form .chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.form .err{color:var(--alert);font-size:14px;margin:-12px 0 14px}
+.form .chk + .err{margin-top:-14px}
+.form button{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit}
+.form button:disabled{opacity:.6;cursor:default}
+.form .fine{font-size:13px;color:var(--faint);margin:14px 0 0}
+.form .fine a{color:var(--faint)}
+.done h2{font-size:26px;margin:0 0 8px;letter-spacing:-.02em}
+.done p{color:var(--mute);margin:0 0 20px}
+.done .btn{width:100%;justify-content:center;box-sizing:border-box}
 </style>
 </head>
 <body>
-<header class="top">
+
+<header>
   <div class="wrap">
-    <a class="brand" href="../" aria-label="SpaceFreeIME home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#0f1720"/><rect x="14" y="40" width="36" height="6" rx="3" fill="#e8b04b"/><text x="32" y="34" font-family="IBM Plex Sans,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#f3f5f7">S</text></svg>
-      SpaceFreeIME
-    </a>
-    <button class="langbtn" type="button" id="langbtn" aria-label="切换语言 / Switch language"><span class="en-on">EN</span>·<span class="zh-on">中文</span></button>
+    <a class="logo" href="../"><img src="../assets/icon-128.png" alt=""><span class="wm">SpaceFree</span></a>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option>
+      <option value="de">Deutsch</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="hi">हिन्दी</option>
+    </select>
   </div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow"><span lang="en">SpaceFree · Mac · Public beta for Duke students</span><span lang="zh">SpaceFree · Mac · 杜克大学学生公测</span></p>
-      <h1><span lang="en">SpaceFree, the <span class="hl">AI-native</span> input method for Mac</span><span lang="zh">SpaceFree，<br><span class="hl">AI 原生</span>输入法（Mac）</span></h1>
-      <p class="lead" data-when="soon"><span lang="en">A public beta for Duke students, opening very soon. Register your Duke email now and we'll email you the moment downloads open.</span><span lang="zh">面向杜克大学学生的公测，<b>马上开放下载</b>。现在先登记杜克邮箱，开放时第一时间通知你。</span></p>
-      <p class="lead" data-when="open"><span lang="en">A public beta for Duke students. <b>Downloads are open now.</b></span><span lang="zh">面向杜克大学学生的公测，<b>现已开放下载</b>。</span></p>
-      <div class="get" data-when="open">
-        <a class="btn" href="../download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download for Mac</span><span lang="zh">下载 Mac 版</span></a>
-        <span class="req"><span lang="en">Activate with a Duke Google account or a verified Duke email.</span><span lang="zh">用杜克 Google 账号或验证过的杜克邮箱激活。</span></span>
-      </div>
-      <ul class="facts">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Type Chinese pinyin, English and Spanish in one sentence, with no keyboard switching.</span><span lang="zh">中文拼音、英文、西语混着打，一句话里不用切换键盘。</span></span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Optional AI sentence mode with your own ChatGPT account.</span><span lang="zh">可选 AI 整句模式，用你自己的 ChatGPT 账号。</span></span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Needs a Mac with Apple silicon (M1 or later) and macOS 13 or later.</span><span lang="zh">需要 Apple 芯片（M1 及以后）的 Mac，macOS 13 及以上。</span></span></li>
-      </ul>
-    </div>
+<main class="wrap">
+  <section class="su">
+    <img class="px" id="kb" alt="SpaceFree keyboard mascot" src="data:image/png;base64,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">
+    <div class="kick" data-i="kick"></div>
+    <h1 data-i="h"></h1>
+    <p class="sub" data-i="sub"></p>
 
-    <div>
-      <div class="card" id="signup">
-        <form id="form" method="post" novalidate>
-          <h2 data-when="soon"><span lang="en">Tell me when it opens</span><span lang="zh">开放时通知我</span></h2>
-          <p class="sub" data-when="soon"><span lang="en">We'll email the address below when downloads open.</span><span lang="zh">开放下载时，我们会发邮件到下面的地址。</span></p>
-          <h2 data-when="open"><span lang="en">Want updates?</span><span lang="zh">想收到更新？</span></h2>
-          <p class="sub" data-when="open"><span lang="en">Leave your Duke email and we'll write when there's a new version or an important update.</span><span lang="zh">留下杜克邮箱，有新版本或重要更新时发邮件给你。</span></p>
-          <div class="field">
-            <label class="lab" for="email"><span lang="en">Duke email</span><span lang="zh">杜克邮箱</span></label>
-            <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="netid@duke.edu" aria-describedby="email-hint email-error">
-            <p class="hint" id="email-hint"><span lang="en">Only addresses ending in @duke.edu.</span><span lang="zh">只收 @duke.edu 结尾的邮箱。</span></p>
-            <p class="error" id="email-error" role="alert" hidden></p>
-          </div>
-          <div class="field">
-            <label class="lab" for="name"><span lang="en">Name <span class="opt">(optional)</span></span><span lang="zh">称呼<span class="opt">（选填）</span></span></label>
-            <input id="name" name="name" type="text" maxlength="40" autocomplete="nickname" aria-describedby="name-error">
-            <p class="error" id="name-error" role="alert" hidden></p>
-          </div>
-          <label class="check" for="consent">
-            <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
-            <span data-when="soon"><span lang="en">Email me at this address when downloads open.</span><span lang="zh">开放下载时，用这个邮箱联系我。</span></span>
-            <span data-when="open"><span lang="en">Email me at this address about new versions and important updates.</span><span lang="zh">有新版本或重要更新时，用这个邮箱联系我。</span></span>
-          </label>
-          <p class="error" id="consent-error" role="alert" hidden></p>
-          <button class="btn" type="submit" id="submit"><span lang="en">Register</span><span lang="zh">登记</span></button>
-          <p class="error" id="form-error" role="alert" hidden></p>
-          <noscript><p><span lang="en">Please turn on JavaScript to register.</span><span lang="zh">请开启 JavaScript 后再登记。</span></p></noscript>
-        </form>
-        <div class="done" id="done" tabindex="-1" hidden>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 24.5l7 7L34.5 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h2 data-when="soon"><span lang="en">You're registered. We'll email you when downloads open.</span><span lang="zh">已登记，开放时会发邮件给你。</span></h2>
-          <p data-when="soon"><span lang="en">It opens very soon. Nothing else to do until then.</span><span lang="zh">马上就开放，在那之前不用再做什么。</span></p>
-          <h2 data-when="open"><span lang="en">You're registered. We'll email you about updates.</span><span lang="zh">已登记，有更新时会发邮件给你。</span></h2>
-          <p data-when="open"><span lang="en">The Mac version is ready now: <a href="../download/">download it here</a>.</span><span lang="zh">Mac 版现在就能装：<a href="../download/">去下载页</a>。</span></p>
-        </div>
+    <div class="card form">
+      <form id="form" novalidate>
+        <label class="f" for="email" data-i="emailL"></label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="netid@duke.edu" required aria-describedby="email-error">
+        <p class="err" id="email-error" hidden></p>
+
+        <label class="f" for="name"><span data-i="nameL"></span> <small data-i="opt"></small></label>
+        <input id="name" type="text" autocomplete="name" maxlength="80">
+        <p class="err" id="name-error" hidden></p>
+
+        <label class="chk"><input id="consent" type="checkbox" checked><span data-i="consent"></span></label>
+        <p class="err" id="consent-error" hidden></p>
+
+        <button class="btn primary" id="submit" type="submit"><span data-i="send"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></button>
+        <p class="err" id="form-error" hidden style="margin:12px 0 0"></p>
+        <p class="fine"><span data-i="fine"></span> <a href="../privacy.html" data-i="privB"></a></p>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <h2 data-i="doneH"></h2>
+        <p data-i="doneP"></p>
+        <a class="btn primary" id="dl" href="../download/"><span data-i="dlBtn"></span><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="ar" fill="#FFFDF8"/></svg></a>
       </div>
-      <p class="privacy">
-        <span lang="en">This sign-up stores only your Duke email, the name you give (if any), the time you signed up and your OK to email you.
-          <span data-when="soon">It is used only to email you when downloads open.</span><span data-when="open">It is used only to email you about new versions and important updates.</span>
-          Your IP address is used only to stop repeated submissions; we do not store it. To remove your sign-up, email <a href="mailto:kid2663241362@gmail.com">kid2663241362@gmail.com</a>. See also the <a href="../privacy.html">privacy notice</a>.</span>
-        <span lang="zh">这个登记只保存你的杜克邮箱、称呼（如果填了）、登记时间，以及你同意我们发邮件给你这一项，<span data-when="soon">只用来在开放下载时通知你。</span><span data-when="open">只用来给你发新版本和重要更新的通知。</span>你的 IP 地址只用于防止重复提交，我们不保存。想删除登记，发邮件到 <a href="mailto:kid2663241362@gmail.com">kid2663241362@gmail.com</a>。另见<a href="../privacy.html">隐私说明</a>。</span>
-      </p>
     </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 O+AI LLC</span>
-    <nav aria-label="Site">
-      <a href="../"><span lang="en">Home</span><span lang="zh">首页</span></a>
-      <a href="../download/" data-when="open"><span lang="en">Download</span><span lang="zh">下载</span></a>
-      <a href="../privacy.html"><span lang="en">Privacy</span><span lang="zh">隐私说明</span></a>
-      <a href="../support.html"><span lang="en">Support</span><span lang="zh">支持</span></a>
-    </nav>
-    <span class="indep"><span lang="en">SpaceFree is an independent product. It is not affiliated with or endorsed by Duke University.</span><span lang="zh">SpaceFree 是独立产品，与杜克大学没有隶属关系，也未获其背书。</span></span>
-  </div>
+  <div class="wrap"><span>O+AI LLC · Durham, North Carolina</span><span class="sp"></span><a href="../privacy.html" data-i="privB"></a><a href="../support.html" data-i="helpA"></a><span class="duke" data-i="duke"></span></div>
 </footer>
 
 <script>
+// 登记表：后台接口和校验规则沿用原 signup 页（瑾瑜 12/07 版），只改样子和文字
+var T = {
+en:{kick:"NOW OPEN · DUKE STUDENTS ONLY",h:"Get your activation code.",sub:"SpaceFree is open to download. Right now it's only for Duke students, so we send your activation code to your Duke email.",emailL:"Duke email",nameL:"Name",opt:"(optional)",consent:"Email me my activation code at this address.",send:"Send my code",fine:"We keep only your Duke email, your name if you give one, when you signed up and your OK to email you.",doneH:"Check your Duke inbox.",doneP:"Your activation code is on its way. Download SpaceFree and enter the code to start.",dlBtn:"Download for Mac",
+ e_invalid:"That doesn't look like an email address.",e_notDuke:"Please use your Duke email (ending in @duke.edu).",e_name:"Name: up to 40 characters.",e_consent:"Tick this box so we can email you the code.",e_rate:"Too many tries. Please wait a little and try again.",e_fail:"That didn't go through. Please try again in a moment.",sending:"Sending…",privB:"Privacy notice",helpA:"Support",duke:"SpaceFree is an independent product, not affiliated with or endorsed by Duke University."},
+zh:{kick:"已开放 · 目前只限杜克学生",h:"领取你的激活码。",sub:"SpaceFree 已开放下载。目前只开放给杜克学生，激活码会发到你的杜克邮箱。",emailL:"杜克邮箱",nameL:"称呼",opt:"（选填）",consent:"把我的激活码发到这个邮箱。",send:"发激活码给我",fine:"我们只保存你的杜克邮箱、你填的称呼、登记时间，以及你同意我们发邮件。",doneH:"去杜克邮箱查收。",doneP:"激活码已经在路上了。下载 SpaceFree，填上激活码就能用。",dlBtn:"下载 Mac 版",
+ e_invalid:"邮箱格式不对，请再检查一下。",e_notDuke:"请用 @duke.edu 结尾的杜克邮箱。",e_name:"称呼最多 40 个字。",e_consent:"勾上这一项，我们才能把激活码发给你。",e_rate:"试得太频繁了，请过一会儿再试。",e_fail:"没发出去，请稍后再试。",sending:"发送中…",privB:"隐私说明",helpA:"帮助",duke:"SpaceFree 是独立产品，与杜克大学没有隶属关系，也未获其背书。"},
+es:{kick:"YA ABIERTO · SOLO ESTUDIANTES DE DUKE",h:"Consigue tu código de activación.",sub:"SpaceFree ya se puede descargar. Por ahora es solo para estudiantes de Duke, así que enviamos tu código a tu correo de Duke.",emailL:"Correo de Duke",nameL:"Nombre",opt:"(opcional)",consent:"Envíame mi código de activación a este correo.",send:"Enviarme el código",fine:"Solo guardamos tu correo de Duke, tu nombre si lo das, la fecha de registro y tu permiso para escribirte.",doneH:"Revisa tu correo de Duke.",doneP:"Tu código va en camino. Descarga SpaceFree e introdúcelo para empezar.",dlBtn:"Descargar para Mac",
+ e_invalid:"Eso no parece un correo.",e_notDuke:"Usa tu correo de Duke (que termine en @duke.edu).",e_name:"Nombre: hasta 40 caracteres.",e_consent:"Marca esta casilla para poder enviarte el código.",e_rate:"Demasiados intentos. Espera un poco y vuelve a probar.",e_fail:"No se pudo enviar. Inténtalo de nuevo en un momento.",sending:"Enviando…",privB:"Aviso de privacidad",helpA:"Ayuda",duke:"SpaceFree es un producto independiente, sin afiliación ni respaldo de la Universidad de Duke."},
+fr:{kick:"OUVERT · ÉTUDIANTS DE DUKE UNIQUEMENT",h:"Recevez votre code d'activation.",sub:"SpaceFree est disponible au téléchargement. Pour l'instant, c'est réservé aux étudiants de Duke : on envoie votre code sur votre e-mail Duke.",emailL:"E-mail Duke",nameL:"Nom",opt:"(facultatif)",consent:"Envoyez-moi mon code d'activation à cette adresse.",send:"Recevoir mon code",fine:"Nous gardons seulement votre e-mail Duke, votre nom si vous le donnez, la date d'inscription et votre accord pour vous écrire.",doneH:"Regardez votre boîte Duke.",doneP:"Votre code arrive. Téléchargez SpaceFree et saisissez le code pour commencer.",dlBtn:"Télécharger pour Mac",
+ e_invalid:"Cette adresse ne semble pas valide.",e_notDuke:"Utilisez votre e-mail Duke (finissant par @duke.edu).",e_name:"Nom : 40 caractères maximum.",e_consent:"Cochez cette case pour qu'on puisse vous envoyer le code.",e_rate:"Trop d'essais. Patientez un peu puis réessayez.",e_fail:"L'envoi a échoué. Réessayez dans un instant.",sending:"Envoi…",privB:"Confidentialité",helpA:"Aide",duke:"SpaceFree est un produit indépendant, sans lien avec l'Université Duke ni soutien de sa part."},
+de:{kick:"JETZT OFFEN · NUR FÜR DUKE-STUDIERENDE",h:"Hol dir deinen Aktivierungscode.",sub:"SpaceFree ist zum Download offen. Vorerst nur für Duke-Studierende, deshalb schicken wir deinen Code an deine Duke-E-Mail.",emailL:"Duke-E-Mail",nameL:"Name",opt:"(optional)",consent:"Schickt mir meinen Aktivierungscode an diese Adresse.",send:"Code schicken",fine:"Wir speichern nur deine Duke-E-Mail, deinen Namen, falls angegeben, den Zeitpunkt und dein OK, dir zu schreiben.",doneH:"Schau in dein Duke-Postfach.",doneP:"Dein Code ist unterwegs. Lade SpaceFree herunter und gib den Code ein.",dlBtn:"Für Mac laden",
+ e_invalid:"Das sieht nicht wie eine E-Mail-Adresse aus.",e_notDuke:"Bitte nimm deine Duke-E-Mail (endet auf @duke.edu).",e_name:"Name: höchstens 40 Zeichen.",e_consent:"Setz den Haken, damit wir dir den Code schicken können.",e_rate:"Zu viele Versuche. Bitte kurz warten.",e_fail:"Hat nicht geklappt. Bitte gleich nochmal versuchen.",sending:"Wird gesendet…",privB:"Datenschutz",helpA:"Hilfe",duke:"SpaceFree ist ein unabhängiges Produkt, nicht mit der Duke University verbunden oder von ihr unterstützt."},
+ja:{kick:"公開中 · 今は Duke の学生だけ",h:"アクティベーションコードを受け取る。",sub:"SpaceFree はダウンロードできます。今は Duke の学生だけなので、コードは Duke のメールに届きます。",emailL:"Duke のメール",nameL:"名前",opt:"（任意）",consent:"このアドレスにアクティベーションコードを送ってください。",send:"コードを受け取る",fine:"保存するのは Duke のメール、入力した名前、登録日時、メール送信への同意だけです。",doneH:"Duke のメールを確認してください。",doneP:"コードを送りました。SpaceFree をダウンロードして、コードを入れたら使えます。",dlBtn:"Mac 版をダウンロード",
+ e_invalid:"メールアドレスの形式が正しくありません。",e_notDuke:"@duke.edu で終わる Duke のメールを使ってください。",e_name:"名前は 40 文字までです。",e_consent:"コードを送るために、ここにチェックを入れてください。",e_rate:"試行回数が多すぎます。少し待ってからもう一度。",e_fail:"送信できませんでした。少ししてからもう一度。",sending:"送信中…",privB:"プライバシー",helpA:"サポート",duke:"SpaceFree は独立した製品で、Duke 大学とは提携・承認の関係にありません。"},
+it:{kick:"APERTO · SOLO STUDENTI DUKE",h:"Ricevi il tuo codice di attivazione.",sub:"SpaceFree è scaricabile. Per ora è solo per gli studenti Duke, quindi mandiamo il codice alla tua email Duke.",emailL:"Email Duke",nameL:"Nome",opt:"(facoltativo)",consent:"Mandatemi il codice di attivazione a questo indirizzo.",send:"Mandami il codice",fine:"Teniamo solo la tua email Duke, il nome se lo dai, la data di iscrizione e il tuo ok a scriverti.",doneH:"Controlla la tua email Duke.",doneP:"Il codice è in arrivo. Scarica SpaceFree e inserisci il codice per iniziare.",dlBtn:"Scarica per Mac",
+ e_invalid:"Non sembra un indirizzo email.",e_notDuke:"Usa la tua email Duke (che finisce con @duke.edu).",e_name:"Nome: massimo 40 caratteri.",e_consent:"Spunta la casella così possiamo mandarti il codice.",e_rate:"Troppi tentativi. Aspetta un attimo e riprova.",e_fail:"Invio non riuscito. Riprova tra poco.",sending:"Invio…",privB:"Privacy",helpA:"Supporto",duke:"SpaceFree è un prodotto indipendente, non affiliato né approvato dalla Duke University."},
+hi:{kick:"अब खुला · सिर्फ़ Duke छात्रों के लिए",h:"अपना एक्टिवेशन कोड पाएँ।",sub:"SpaceFree डाउनलोड के लिए खुला है। अभी यह सिर्फ़ Duke छात्रों के लिए है, इसलिए कोड आपके Duke ईमेल पर भेजा जाता है।",emailL:"Duke ईमेल",nameL:"नाम",opt:"(वैकल्पिक)",consent:"मेरा एक्टिवेशन कोड इस ईमेल पर भेजें।",send:"कोड भेजें",fine:"हम सिर्फ़ आपका Duke ईमेल, दिया हो तो नाम, रजिस्टर करने का समय और ईमेल भेजने की आपकी सहमति रखते हैं।",doneH:"अपना Duke ईमेल देखें।",doneP:"आपका कोड भेज दिया गया है। SpaceFree डाउनलोड करें और कोड डालकर शुरू करें।",dlBtn:"Mac के लिए डाउनलोड",
+ e_invalid:"यह ईमेल पता सही नहीं लगता।",e_notDuke:"कृपया @duke.edu वाला Duke ईमेल डालें।",e_name:"नाम: ज़्यादा से ज़्यादा 40 अक्षर।",e_consent:"कोड भेजने के लिए यह बॉक्स चुनें।",e_rate:"बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।",e_fail:"भेजा नहीं जा सका। थोड़ी देर में फिर कोशिश करें।",sending:"भेजा जा रहा है…",privB:"गोपनीयता",helpA:"सहायता",duke:"SpaceFree एक स्वतंत्र प्रोडक्ट है, Duke University से संबद्ध या समर्थित नहीं।"}
+};
+var lang = document.documentElement.getAttribute("data-lang") || "en";
+var C = window.SF_CONFIG || {};
+function $(id){return document.getElementById(id);}
+function t(k){return (T[lang]||T.en)[k] || T.en[k];}
+(function(){var A=["..XXXXX",".....XX","....X.X","...X..X","..X...X",".X.....","X......"],d="";A.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X")d+="M"+x*2+" "+y*2+"h2v2h-2z";});document.querySelectorAll("path.ar").forEach(function(p){p.setAttribute("d",d);});})();
+var errs = {}; // 屏幕上的错误存 key，换语言时跟着换
+function apply(){
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
+  for (var w in errs) if (errs[w]) $(w + "-error").textContent = t("e_" + errs[w]);
+  $("lang").value = lang;
+}
+$("lang").addEventListener("change", function(e){ lang = e.target.value; try{localStorage.setItem("sf-lang", lang);}catch(err){} apply(); });
+$("dl").href = C.installerUrl ? "../download/?go=1" : "../download/";
+apply();
+
 (function () {
   var API = "https://spacefree-license-test.spacefree.workers.dev/v1/waitlist";
-  var root = document.documentElement;
-  document.getElementById("langbtn").addEventListener("click", function () {
-    var l = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
-    root.setAttribute("data-lang", l); root.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
-    try { localStorage.setItem("sf-lang", l); } catch (e) {}
-  });
-
-  // Messages carry both languages, so switching language also switches a message already on screen.
-  var MSG = {
-    invalid: ["That doesn't look like an email address.", "邮箱格式不对，请再检查一下。"],
-    notDuke: ["Please use your Duke email (ending in @duke.edu).", "请用 @duke.edu 结尾的杜克邮箱。"],
-    name: ["Name: up to 40 characters, no control characters.", "称呼最多 40 个字，不能含控制字符。"],
-    consent: ["Please tick this box so we can email you.", "请勾选这一项，我们才能发邮件给你。"],
-    rate: ["Too many attempts. Please try again in a little while.", "提交太频繁了，请过一会儿再试。"],
-    fail: ["We couldn't submit that right now. Please try again in a moment.", "暂时没提交上，请稍后再试。"],
-    sending: ["Submitting…", "提交中…"]
-  };
-  function bilingual(key) {
-    var frag = document.createDocumentFragment();
-    [["en", 0], ["zh", 1]].forEach(function (p) {
-      var s = document.createElement("span"); s.setAttribute("lang", p[0]); s.textContent = MSG[key][p[1]]; frag.appendChild(s);
-    });
-    return frag;
-  }
-  var form = document.getElementById("form"), done = document.getElementById("done"), submit = document.getElementById("submit");
-  var email = document.getElementById("email"), name = document.getElementById("name"), consent = document.getElementById("consent");
-  var errorOf = {email: "email-error", name: "name-error", consent: "consent-error", form: "form-error"};
+  var form = $("form"), done = $("done"), submit = $("submit");
+  var email = $("email"), name = $("name"), consent = $("consent");
   var fieldOf = {email: email, name: name, consent: consent};
-  var submitLabel = submit.innerHTML;
   function setError(which, key) {
-    var el = document.getElementById(errorOf[which]);
-    el.textContent = "";
-    if (key) { el.appendChild(bilingual(key)); el.hidden = false; } else { el.hidden = true; }
+    errs[which] = key || null;
+    var el = $(which + "-error");
+    el.textContent = key ? t("e_" + key) : ""; el.hidden = !key;
     if (fieldOf[which]) fieldOf[which].setAttribute("aria-invalid", key ? "true" : "false");
   }
   function clearErrors() { ["email", "name", "consent", "form"].forEach(function (w) { setError(w, null); }); }
-  // Same rule as the server: trimmed, lower case, exactly @duke.edu.
+  // 和服务器同一套规则：去空格、转小写、必须正好是 @duke.edu
   function checkEmail(v) {
     var at = v.lastIndexOf("@"), local = v.slice(0, at), domain = v.slice(at + 1);
     if (at < 1 || v.length > 254 || local.length > 64 || !/^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*$/.test(local) ||
@@ -266,9 +151,8 @@ footer .indep{flex-basis:100%}
     return domain === "duke.edu" ? null : "notDuke";
   }
   var badName = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/;
-  email.addEventListener("input", function () { if (email.getAttribute("aria-invalid") === "true") setError("email", null); });
+  email.addEventListener("input", function () { if (errs.email) setError("email", null); });
   consent.addEventListener("change", function () { if (consent.checked) setError("consent", null); });
-
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (submit.disabled) return;
@@ -279,15 +163,13 @@ footer .indep{flex-basis:100%}
     if (Array.from(n).length > 40 || badName.test(n)) { setError("name", "name"); first = first || name; }
     if (!consent.checked) { setError("consent", "consent"); first = first || consent; }
     if (first) { first.focus(); return; }
-    submit.disabled = true; submit.textContent = ""; submit.appendChild(bilingual("sending"));
+    var label = submit.innerHTML;
+    submit.disabled = true; submit.textContent = t("sending");
     fetch(API, {method: "POST", mode: "cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer",
       headers: {"content-type": "application/json"}, body: JSON.stringify({email: v, name: n, consent: true})})
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return {status: r.status, body: b || {}}; }); })
       .then(function (res) {
-        if (res.status === 200 && res.body.ok === true) {
-          form.hidden = true; done.hidden = false; done.focus();
-          return;
-        }
+        if (res.status === 200 && res.body.ok === true) { form.hidden = true; done.hidden = false; done.focus(); return; }
         var code = res.body.error;
         if (code === "NOT_DUKE_EMAIL") { setError("email", "notDuke"); email.focus(); }
         else if (code === "INVALID_EMAIL") { setError("email", "invalid"); email.focus(); }
@@ -296,11 +178,11 @@ footer .indep{flex-basis:100%}
         else setError("form", res.status === 429 ? "rate" : "fail");
       })
       .catch(function () { setError("form", "fail"); })
-      .then(function () { submit.disabled = false; submit.innerHTML = submitLabel; });
+      .then(function () { submit.disabled = false; submit.innerHTML = label; });
   });
 })();
 </script>
-<!-- Cloudflare Web Analytics: site visits only; no form contents. -->
+<!-- 和现站一样的 Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"dbedb9f9c4ab4bc1ad25a6f657dfae9c"}'></script>
 </body>
 </html>
